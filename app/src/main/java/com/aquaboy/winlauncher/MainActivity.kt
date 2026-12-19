@@ -177,6 +177,7 @@ class MainActivity : Activity() {
     private val mac: Boolean get() = Th.style == 2
     private val glassSrc = GlassSource()
     private lateinit var menuBar: FrameLayout
+    private var island: IslandView? = null
     private fun mbH(): Int = if (mac) dp(28) else 0
     private fun tbExtra(): Int = if (Th.glass) dp(8) else 0
     private fun tbHeight(): Int = if (mac) dp(if (tablet) 70 else 64) else dp(if (tablet) 52 else 48)
@@ -266,6 +267,7 @@ class MainActivity : Activity() {
             handler.removeCallbacks(badgeRefresh)
             handler.postDelayed(badgeRefresh, 400)
         }
+        Badges.onPosted = { i -> island?.onNotification(i.pkg, i.title, i.text) }
         // Notifikasi bisa berubah saat launcher di latar belakang (mis. sedang membuka WhatsApp):
         // saat kembali, bandingkan dengan yang sedang tergambar dan segarkan bila berbeda.
         ensureBadgeListener()
@@ -295,6 +297,11 @@ class MainActivity : Activity() {
         false
     }
 
+    override fun onDestroy() {
+        island?.release()
+        super.onDestroy()
+    }
+
     override fun onStop() {
         super.onStop()
         try { unregisterReceiver(timeReceiver) } catch (e: Exception) { }
@@ -304,6 +311,7 @@ class MainActivity : Activity() {
         handler.removeCallbacks(reloadApps)
         handler.removeCallbacks(badgeRefresh)
         Badges.onChange = null
+        Badges.onPosted = null
     }
 
     override fun onResume() {
@@ -316,6 +324,7 @@ class MainActivity : Activity() {
             return
         }
         purgeClosedWindows()
+        island?.startMedia()
         updateClock()
         applyImmersive()
         ensureDesktopFilled()
@@ -540,6 +549,15 @@ class MainActivity : Activity() {
         buildQsPanel()
         buildTaskbar()
         if (mac) buildMenuBar()
+        if (pb("island", true)) {
+            island = IslandView(this, object : IslandHost {
+                override fun openPackage(pkg: String) {
+                    allApps.firstOrNull { it.pkg == pkg }?.let { launch(it) }
+                }
+                override fun lockScreen() { runGesture(1) }
+                override fun openSettings() { openSettingsApp() }
+            }).also { root.addView(it, FrameLayout.LayoutParams(dp(96), dp(30), Gravity.TOP or Gravity.CENTER_HORIZONTAL)) }
+        }
 
         anchor = View(this)
         root.addView(anchor, FrameLayout.LayoutParams(1, 1))
@@ -608,6 +626,7 @@ class MainActivity : Activity() {
         desktop.setOnTouchListener { _, e ->
             lastX = e.rawX
             lastY = e.rawY
+            if (e.actionMasked == MotionEvent.ACTION_DOWN) island?.collapse()
             gd.onTouchEvent(e)
             when (e.actionMasked) {
                 MotionEvent.ACTION_POINTER_DOWN -> if (e.pointerCount == 2) twoY = (e.getY(0) + e.getY(1)) / 2f
@@ -1109,6 +1128,7 @@ class MainActivity : Activity() {
             }
             rightMargin = insR + dp(8)
         }
+        island?.place(insT + mbH() + dp(6), availW)
         if (::menuBar.isInitialized) {
             menuBar.layoutParams = FrameLayout.LayoutParams(MATCH, insT + mbH(), Gravity.TOP)
             menuBar.setPadding(insL, insT, insR, 0)
@@ -1824,8 +1844,7 @@ class MainActivity : Activity() {
             ellipsize = TextUtils.TruncateAt.END
             gravity = Gravity.CENTER
             // Label diberi latar azure transparan (bukan hitam) agar terbaca di wallpaper terang maupun gelap.
-            val az = Th.blend(Th.ACCENTS[Th.accentIdx].light, 0xFF06214D.toInt(), 0.25f)
-            background = rounded(Th.withAlpha(az, 0xB8), dpf(12f))
+            setShadowLayer(5f, 0f, 1f, 0xCC000000.toInt())
             setPadding(dp(8), dp(2), dp(8), dp(2))
             maxWidth = dp(sizeDp + 38)
         }
@@ -2425,6 +2444,7 @@ class MainActivity : Activity() {
             searchInput.clearFocus()
         }
         panelView(panel)?.let { hidePanel(it) }
+        if (id != P_NONE) island?.collapse()
         panel = id
         // HP: redupkan desktop saat Start terbuka supaya panel lebih menonjol
         scrim.setBackgroundColor(if (!tablet && id != P_NONE) 0x59000000 else Color.TRANSPARENT)

@@ -381,6 +381,7 @@ class SettingsActivity : Activity() {
                 SHeader("Gaya tampilan"),
                 SSegment(GlyphView.Kind.PERSONALIZE, "Gaya antarmuka", "Windows 11 (asli), Windows 12 (kaca melayang), atau macOS (menu bar, Dock, Launchpad)",
                     listOf("Win 11", "Win 12", "macOS"), "ui_style", 0, after = { Th.bump(this) }),
+                SToggle(GlyphView.Kind.BELL, "Dynamic Island", "Pil di atas layar: notifikasi baru, kontrol musik, volume, senter. Perlu Akses notifikasi.", "island", true, { Th.bump(this) }),
                 SHeader("Tema"),
                 SCustom { themeTiles() },
                 SHeader("Warna aksen"),
