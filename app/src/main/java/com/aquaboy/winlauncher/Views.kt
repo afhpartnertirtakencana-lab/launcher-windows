@@ -53,7 +53,10 @@ class WallpaperView(ctx: Context) : View(ctx) {
             2 -> intArrayOf(0xFF000000.toInt(), 0xFF05060A.toInt(), 0xFF0E111A.toInt(), 0xFF1C2230.toInt())
             3 -> intArrayOf(0xFF140A33.toInt(), 0xFF4B1A96.toInt(), 0xFFD63A86.toInt(), 0xFFFFA340.toInt())
             4 -> intArrayOf(0xFF14143F.toInt(), 0xFF5E2A8C.toInt(), 0xFFEE5F8A.toInt(), 0xFFFFB56B.toInt())
-            else -> if (Th.dark) {
+            else -> if (Th.style == 2) {
+                if (Th.dark) intArrayOf(0xFF070A1F.toInt(), 0xFF12186B.toInt(), 0xFF3A1F8C.toInt(), 0xFF7A2E9E.toInt())
+                else intArrayOf(0xFFE6ECFF.toInt(), 0xFFCBD6FF.toInt(), 0xFFE4CCFF.toInt(), 0xFFFFD2E2.toInt())
+            } else if (Th.dark) {
                 intArrayOf(
                     Th.blend(a, 0xFF000000.toInt(), 0.90f),
                     Th.blend(a, 0xFF000000.toInt(), 0.62f),
@@ -103,7 +106,47 @@ class WallpaperView(ctx: Context) : View(ctx) {
         p.style = Paint.Style.FILL
         p.shader = bg
         c.drawRect(0f, 0f, w, h, p)
-        if (style == 4) drawSunset(c, w, h) else drawBloom(c, w, h)
+        if (style == 4) drawSunset(c, w, h)
+        else if (style == 0 && Th.style == 2) drawWave(c, w, h)
+        else drawBloom(c, w, h)
+        p.shader = null
+    }
+
+    /** Gelombang warna lembut (karya asli) untuk gaya macOS. */
+    private fun drawWave(c: Canvas, w: Float, h: Float) {
+        val dark = Th.dark
+        val bands = if (dark) arrayOf(
+            intArrayOf(0xFF3A2BC8.toInt(), 0xFF8A3FE0.toInt()),
+            intArrayOf(0xFF1E6BFF.toInt(), 0xFF38B6FF.toInt()),
+            intArrayOf(0xFFB23AD8.toInt(), 0xFFFF5D9E.toInt()),
+            intArrayOf(0xFFFF7A59.toInt(), 0xFFFFB46B.toInt())
+        ) else arrayOf(
+            intArrayOf(0xFF7C8CFF.toInt(), 0xFFB48CFF.toInt()),
+            intArrayOf(0xFF6BB6FF.toInt(), 0xFF9BE3FF.toInt()),
+            intArrayOf(0xFFE79BFF.toInt(), 0xFFFFA6C9.toInt()),
+            intArrayOf(0xFFFFB38A.toInt(), 0xFFFFD6A0.toInt())
+        )
+        for (i in bands.indices) {
+            val base = h * (0.34f + i * 0.17f)
+            val amp = h * (0.07f - i * 0.008f)
+            val path = android.graphics.Path()
+            path.moveTo(0f, h)
+            path.lineTo(0f, base)
+            val steps = 48
+            for (k in 0..steps) {
+                val x = w * k / steps
+                val t = k.toFloat() / steps
+                val y = base + amp * Math.sin(t * 2.0 * Math.PI * 1.15 + i * 1.3).toFloat() +
+                    amp * 0.5f * Math.sin(t * 2.0 * Math.PI * 2.3 + i * 0.7).toFloat()
+                path.lineTo(x, y)
+            }
+            path.lineTo(w, h)
+            path.close()
+            p.shader = LinearGradient(0f, base - amp, w, base + amp * 3f, bands[i][0], bands[i][1], Shader.TileMode.CLAMP)
+            p.alpha = if (dark) 0xB8 else 0xA0
+            c.drawPath(path, p)
+        }
+        p.alpha = 0xFF
         p.shader = null
     }
 
