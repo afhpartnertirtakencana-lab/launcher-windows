@@ -110,11 +110,11 @@ object Th {
         style = sp.getInt("ui_style", 0).coerceIn(0, 2)
         val base = if (isDark) DARK else LIGHT
         p = if (style == 0) base else if (isDark) {
-            Pal(true, base.bg, c(0x1FFFFFFF), c(0x33FFFFFF), c(0x66101828), c(0x66101828),
-                base.text, base.dim, base.faint, c(0x33FFFFFF), c(0x33FFFFFF), c(0x26FFFFFF))
+            Pal(true, base.bg, c(0x24FFFFFF), c(0x38FFFFFF), c(0xC4101828), c(0xC4101828),
+                base.text, base.dim, base.faint, c(0x33FFFFFF), c(0x33FFFFFF), c(0x2EFFFFFF))
         } else {
-            Pal(false, base.bg, c(0x99FFFFFF), c(0xCCFFFFFF), c(0x80F4F7FF), c(0x80F4F7FF),
-                base.text, base.dim, base.faint, c(0x55FFFFFF), c(0x1F000000), c(0x80FFFFFF))
+            Pal(false, base.bg, c(0xE6FFFFFF), c(0xFFFFFFFF), c(0xEEF4F8FF), c(0xEEF4F8FF),
+                base.text, base.dim, base.faint, c(0x2E0078D4), c(0x1F000000), c(0xFFF1F7FF))
         }
         val a = ACCENTS[accentIdx]
         accent = if (isDark) a.dark else a.light
