@@ -379,8 +379,10 @@ class SettingsActivity : Activity() {
             listOf(
                 SLink(GlyphView.Kind.BELL, "Waktu doa Katolik", "Pengingat, jam, dan nada lonceng") { goTo("prayer") },
                 SHeader("Gaya tampilan"),
-                SSegment(GlyphView.Kind.PERSONALIZE, "Gaya antarmuka", "Windows 11 (asli), Windows 12 (kaca melayang), atau macOS (menu bar, Dock, Launchpad)",
-                    listOf("Win 11", "Win 12", "macOS"), "ui_style", 0, after = { Th.bump(this) }),
+                SSegment(GlyphView.Kind.PERSONALIZE, "Gaya antarmuka", "Win 11 (asli), Win 12 (kaca melayang), macOS, Tiling (bar atas, gelap), Aero (kaca biru), Ruby (garnet), Gading (terang, emas). Tiling, Aero, Ruby, dan Gading memakai warna tema sendiri.",
+                    listOf("Win 11", "Win 12", "macOS", "Tiling", "Aero", "Ruby", "Gading"), "ui_style", 0, after = { Th.bump(this) }),
+                SSegment(GlyphView.Kind.TASKBAR, "Posisi taskbar", "Win 12 dan macOS selalu di bawah; Tiling selalu di atas",
+                    listOf("Bawah", "Atas"), "tb_pos", 0, after = { Th.bump(this) }),
                 SToggle(GlyphView.Kind.BELL, "Dynamic Island", "Pil di atas layar: notifikasi baru, kontrol musik, volume, senter. Perlu Akses notifikasi.", "island", true, { Th.bump(this) }),
                 SHeader("Tema"),
                 SCustom { themeTiles() },

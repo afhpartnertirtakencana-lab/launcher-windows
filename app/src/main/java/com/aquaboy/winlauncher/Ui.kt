@@ -88,7 +88,8 @@ object Th {
     var transparency = true
     var animations = true
     var style = 0           // 0 = Windows 11, 1 = Windows 12 (kaca), 2 = macOS
-    val glass: Boolean get() = style != 0
+    val glass: Boolean get() = style == 1 || style == 2 || style == 4
+    val floating: Boolean get() = style == 1 || style == 2
     val danger: Int = c(0xFFE5484D)
     val good: Int = c(0xFF3FB950)
 
@@ -102,24 +103,47 @@ object Th {
         animations = sp.getBoolean("animations", true)
         val sysDark = (ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
             Configuration.UI_MODE_NIGHT_YES
-        val isDark = when (mode) {
-            1 -> false
-            2 -> true
-            else -> sysDark
+        style = sp.getInt("ui_style", 0).coerceIn(0, 6)
+        val isDark = when (style) {
+            3, 4, 5 -> true
+            6 -> false
+            else -> when (mode) {
+                1 -> false
+                2 -> true
+                else -> sysDark
+            }
         }
-        style = sp.getInt("ui_style", 0).coerceIn(0, 2)
         val base = if (isDark) DARK else LIGHT
-        p = if (style == 0) base else if (isDark) {
-            Pal(true, base.bg, c(0x24FFFFFF), c(0x38FFFFFF), c(0xC4101828), c(0xC4101828),
-                base.text, base.dim, base.faint, c(0x33FFFFFF), c(0x33FFFFFF), c(0x2EFFFFFF))
-        } else {
-            Pal(false, base.bg, c(0xE6FFFFFF), c(0xFFFFFFFF), c(0xEEF4F8FF), c(0xEEF4F8FF),
-                base.text, base.dim, base.faint, c(0x2E0078D4), c(0x1F000000), c(0xFFF1F7FF))
+        p = when (style) {
+            0 -> base
+            1, 2 -> if (isDark) {
+                Pal(true, base.bg, c(0x24FFFFFF), c(0x38FFFFFF), c(0xC4101828), c(0xC4101828),
+                    base.text, base.dim, base.faint, c(0x33FFFFFF), c(0x33FFFFFF), c(0x2EFFFFFF))
+            } else {
+                Pal(false, base.bg, c(0xE6FFFFFF), c(0xFFFFFFFF), c(0xEEF4F8FF), c(0xEEF4F8FF),
+                    base.text, base.dim, base.faint, c(0x2E0078D4), c(0x1F000000), c(0xFFF1F7FF))
+            }
+            3 -> Pal(true, c(0xFF101010), c(0xFF1A1A1A), c(0xFF262626), c(0xF2141414), c(0xFF0B0B0B),
+                c(0xFFE8E8E8), c(0xFFB5B5B5), c(0xFF808080), c(0x44FFB000), c(0x33FFB000), c(0xFF1E1E1E))
+            4 -> Pal(true, c(0xFF0A2A4A), c(0x2EFFFFFF), c(0x45FFFFFF), c(0xD0123F6E), c(0xB0123F6E),
+                c(0xFFFFFFFF), c(0xFFD6E8FA), c(0xFF9CC3E6), c(0x66FFFFFF), c(0x44FFFFFF), c(0x33FFFFFF))
+            5 -> Pal(true, c(0xFF1A0610), c(0xFF2E0F1D), c(0xFF40162A), c(0xF22A0B18), c(0xF0200812),
+                c(0xFFFFF0F3), c(0xFFE8B8C4), c(0xFFB07A8A), c(0x44FF7A9A), c(0x33FF7A9A), c(0xFF34101F))
+            else -> Pal(false, c(0xFFF7F2E8), c(0xFFFFFCF5), c(0xFFF0E6D0), c(0xF5FBF7EE), c(0xF2F4EDE0),
+                c(0xFF2B2418), c(0xFF6B5E45), c(0xFF9A8B6B), c(0x55B8923A), c(0x22B8923A), c(0xFFFFFAF0))
         }
         val a = ACCENTS[accentIdx]
         accent = if (isDark) a.dark else a.light
-        if (style == 2 && accentIdx == 0) accent = if (isDark) c(0xFF0A84FF) else c(0xFF007AFF)
-        onAccent = if (isDark) Color.BLACK else Color.WHITE
+        if (accentIdx == 0) {
+            when (style) {
+                2 -> accent = if (isDark) c(0xFF0A84FF) else c(0xFF007AFF)
+                3 -> accent = c(0xFFFFB000)
+                4 -> accent = c(0xFF4FC3F7)
+                5 -> accent = c(0xFFFF4D6D)
+                6 -> accent = c(0xFFB8860B)
+            }
+        }
+        onAccent = if (isDark && style != 5) Color.BLACK else Color.WHITE
     }
 
     /** Naikkan nomor revisi supaya launcher memuat ulang tampilannya. */

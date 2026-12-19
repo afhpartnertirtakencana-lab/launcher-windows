@@ -53,7 +53,15 @@ class WallpaperView(ctx: Context) : View(ctx) {
             2 -> intArrayOf(0xFF000000.toInt(), 0xFF05060A.toInt(), 0xFF0E111A.toInt(), 0xFF1C2230.toInt())
             3 -> intArrayOf(0xFF140A33.toInt(), 0xFF4B1A96.toInt(), 0xFFD63A86.toInt(), 0xFFFFA340.toInt())
             4 -> intArrayOf(0xFF14143F.toInt(), 0xFF5E2A8C.toInt(), 0xFFEE5F8A.toInt(), 0xFFFFB56B.toInt())
-            else -> if (Th.style == 2) {
+            else -> if (Th.style == 3) {
+                intArrayOf(0xFF050505.toInt(), 0xFF0C0C0C.toInt(), 0xFF161616.toInt(), 0xFF2A2210.toInt())
+            } else if (Th.style == 4) {
+                intArrayOf(0xFF021A3A.toInt(), 0xFF0B4F94.toInt(), 0xFF2E9BE0.toInt(), 0xFF9ADCFF.toInt())
+            } else if (Th.style == 5) {
+                intArrayOf(0xFF12030A.toInt(), 0xFF3D0B20.toInt(), 0xFF7A1535.toInt(), 0xFFC2335A.toInt())
+            } else if (Th.style == 6) {
+                intArrayOf(0xFFFBF7EE.toInt(), 0xFFF3EAD6.toInt(), 0xFFE9DCBD.toInt(), 0xFFD9C79A.toInt())
+            } else if (Th.style == 2) {
                 if (Th.dark) intArrayOf(0xFF070A1F.toInt(), 0xFF12186B.toInt(), 0xFF3A1F8C.toInt(), 0xFF7A2E9E.toInt())
                 else intArrayOf(0xFFE6ECFF.toInt(), 0xFFCBD6FF.toInt(), 0xFFE4CCFF.toInt(), 0xFFFFD2E2.toInt())
             } else if (Th.dark) {
@@ -107,9 +115,49 @@ class WallpaperView(ctx: Context) : View(ctx) {
         p.shader = bg
         c.drawRect(0f, 0f, w, h, p)
         if (style == 4) drawSunset(c, w, h)
-        else if (style == 0 && Th.style == 2) drawWave(c, w, h)
+        else if (style == 0) when (Th.style) {
+            2 -> drawWave(c, w, h)
+            3 -> {}
+            5 -> drawGloss(c, w, h)
+            6 -> drawPoly(c, w, h)
+            else -> drawBloom(c, w, h)
+        }
         else drawBloom(c, w, h)
         p.shader = null
+    }
+
+    private fun drawGloss(c: Canvas, w: Float, h: Float) {
+        val r = maxOf(w, h) * 0.75f
+        p.shader = RadialGradient(w * 0.72f, h * 0.18f, r, intArrayOf(0x66FF6A8A, 0x22FF3A63, 0x00000000), floatArrayOf(0f, 0.45f, 1f), Shader.TileMode.CLAMP)
+        c.drawRect(0f, 0f, w, h, p)
+        p.shader = null
+    }
+
+    private fun drawPoly(c: Canvas, w: Float, h: Float) {
+        p.shader = null
+        val n = 9
+        val cw = w / n
+        val ch = cw * 0.9f
+        val rows = (h / ch).toInt() + 2
+        val path = Path()
+        for (r in 0 until rows) {
+            for (col in 0 until n) {
+                val x = col * cw
+                val y = r * ch
+                for (t in 0..1) {
+                    path.reset()
+                    if (t == 0) {
+                        path.moveTo(x, y); path.lineTo(x + cw, y); path.lineTo(x, y + ch)
+                    } else {
+                        path.moveTo(x + cw, y); path.lineTo(x + cw, y + ch); path.lineTo(x, y + ch)
+                    }
+                    path.close()
+                    val k = (Math.sin((r * 7 + col * 13 + t * 5).toDouble()) * 0.5 + 0.5).toFloat()
+                    p.color = ((8 + (k * 26f).toInt()) shl 24) or 0xB8923A
+                    c.drawPath(path, p)
+                }
+            }
+        }
     }
 
     /** Gelombang warna lembut (karya asli) untuk gaya macOS. */
