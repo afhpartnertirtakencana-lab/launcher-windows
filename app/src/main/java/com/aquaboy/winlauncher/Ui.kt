@@ -87,6 +87,8 @@ object Th {
     var mode = 0            // 0 = ikuti sistem, 1 = terang, 2 = gelap
     var transparency = true
     var animations = true
+    var style = 0           // 0 = Windows 11, 1 = Windows 12 (kaca), 2 = macOS
+    val glass: Boolean get() = style != 0
     val danger: Int = c(0xFFE5484D)
     val good: Int = c(0xFF3FB950)
 
@@ -105,9 +107,18 @@ object Th {
             2 -> true
             else -> sysDark
         }
-        p = if (isDark) DARK else LIGHT
+        style = sp.getInt("ui_style", 0).coerceIn(0, 2)
+        val base = if (isDark) DARK else LIGHT
+        p = if (style == 0) base else if (isDark) {
+            Pal(true, base.bg, c(0x1FFFFFFF), c(0x33FFFFFF), c(0x66101828), c(0x66101828),
+                base.text, base.dim, base.faint, c(0x33FFFFFF), c(0x33FFFFFF), c(0x26FFFFFF))
+        } else {
+            Pal(false, base.bg, c(0x99FFFFFF), c(0xCCFFFFFF), c(0x80F4F7FF), c(0x80F4F7FF),
+                base.text, base.dim, base.faint, c(0x55FFFFFF), c(0x1F000000), c(0x80FFFFFF))
+        }
         val a = ACCENTS[accentIdx]
         accent = if (isDark) a.dark else a.light
+        if (style == 2 && accentIdx == 0) accent = if (isDark) c(0xFF0A84FF) else c(0xFF007AFF)
         onAccent = if (isDark) Color.BLACK else Color.WHITE
     }
 

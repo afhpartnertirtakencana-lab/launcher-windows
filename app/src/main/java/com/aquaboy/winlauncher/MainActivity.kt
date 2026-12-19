@@ -174,8 +174,43 @@ class MainActivity : Activity() {
     private fun pb(k: String, d: Boolean) = prefs.getBoolean(k, d)
     private fun pi(k: String, d: Int) = prefs.getInt(k, d)
 
-    private fun tbHeight(): Int = dp(if (tablet) 52 else 48)
-    private fun tbIconDp(): Int = intArrayOf(22, 26, 30)[clampInt(pi("tb_size", 1), 0, 2)]
+    private val mac: Boolean get() = Th.style == 2
+    private val glassSrc = GlassSource()
+    private lateinit var menuBar: FrameLayout
+    private fun mbH(): Int = if (mac) dp(28) else 0
+    private fun tbExtra(): Int = if (Th.glass) dp(8) else 0
+    private fun tbHeight(): Int = if (mac) dp(if (tablet) 70 else 64) else dp(if (tablet) 52 else 48)
+    private fun tbIconDp(): Int =
+        if (mac) intArrayOf(38, 44, 50)[clampInt(pi("tb_size", 1), 0, 2)]
+        else intArrayOf(22, 26, 30)[clampInt(pi("tb_size", 1), 0, 2)]
+
+    /** Latar kaca (wallpaper buram + warna tipis). strong = lebih pekat, untuk Launchpad. */
+    private fun glassBg(v: View, radiusDp: Float, strong: Boolean = false): android.graphics.drawable.Drawable {
+        val blur = !useSystemWallpaper
+        val dark = Th.dark
+        val a = if (blur) (if (strong) 0x80L else 0x59L) else 0xE6L
+        val tint = if (dark) ((a shl 24) or 0x101828L).toInt() else (((a + 0x30L).coerceAtMost(0xF0L) shl 24) or 0xF4F7FFL).toInt()
+        val stroke = if (dark) 0x40FFFFFF else 0x99FFFFFF.toInt()
+        return GlassDrawable(glassSrc, v, dpf(radiusDp), tint, if (radiusDp > 0f) stroke else 0, dpf(1f))
+    }
+
+    private fun refreshGlass() {
+        if (!Th.glass || !::root.isInitialized) return
+        glassSrc.rebuild(if (::wallpaperView.isInitialized) wallpaperView else null, root.width, root.height)
+        if (::startPanel.isInitialized) startPanel.invalidate()
+        if (::calPanel.isInitialized) calPanel.invalidate()
+        if (::qsPanel.isInitialized) qsPanel.invalidate()
+        if (::taskbar.isInitialized) taskbar.invalidate()
+        if (::menuBar.isInitialized) menuBar.invalidate()
+    }
+
+    private infix fun String.act(a: () -> Unit): Pair<String, () -> Unit> = Pair(this, a)
+
+    private fun setStyle(n: Int) {
+        prefs.edit().putInt("ui_style", n).apply()
+        Th.bump(this)
+        recreate()
+    }
     private fun deskIconDp(): Int = intArrayOf(36, 44, 56)[clampInt(pi("desk_size", 1), 0, 2)]
 
     private fun load(key: String): MutableList<String> =
@@ -211,6 +246,7 @@ class MainActivity : Activity() {
 
     override fun onStart() {
         super.onStart()
+        Updater.autoCheck(this)
         reg(timeReceiver, IntentFilter().apply {
             addAction(Intent.ACTION_TIME_TICK)
             addAction(Intent.ACTION_TIME_CHANGED)
@@ -503,6 +539,7 @@ class MainActivity : Activity() {
         buildCalendarPanel()
         buildQsPanel()
         buildTaskbar()
+        if (mac) buildMenuBar()
 
         anchor = View(this)
         root.addView(anchor, FrameLayout.LayoutParams(1, 1))
@@ -542,6 +579,7 @@ class MainActivity : Activity() {
             if (r - l != oldR - oldL || b - t != oldB - oldT) {
                 applyLayout()
                 renderTaskbar()
+                if (Th.glass) root.post { refreshGlass() }
             }
         }
 
@@ -615,9 +653,13 @@ class MainActivity : Activity() {
 
     private fun buildStartPanel() {
         startPanel = ll(true).apply {
-            background = rounded(phoneFill(), dpf(26f), Th.p.stroke, dp(1))
-            clipToOutline = true
-            elevation = dpf(18f)
+            background = when {
+                mac -> glassBg(this, 0f, true)
+                Th.glass -> glassBg(this, 28f)
+                else -> rounded(phoneFill(), dpf(26f), Th.p.stroke, dp(1))
+            }
+            clipToOutline = !mac
+            elevation = if (mac) 0f else dpf(18f)
             visibility = View.GONE
         }
 
@@ -657,7 +699,10 @@ class MainActivity : Activity() {
         }
         startPanel.addView(
             searchBox,
-            LinearLayout.LayoutParams(MATCH, dp(if (tablet) 42 else 50)).apply {
+            if (mac) LinearLayout.LayoutParams(dp(if (tablet) 320 else 280), dp(38)).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                setMargins(0, dp(14), 0, dp(10))
+            } else LinearLayout.LayoutParams(MATCH, dp(if (tablet) 42 else 50)).apply {
                 if (tablet) setMargins(dp(16), dp(16), dp(16), dp(8)) else setMargins(dp(18), dp(20), dp(18), dp(10))
             }
         )
@@ -695,6 +740,11 @@ class MainActivity : Activity() {
         footer.addView(footerIcon(GlyphView.Kind.GEAR) { openSettingsApp() }, LinearLayout.LayoutParams(dp(40), dp(40)))
         footer.addView(footerIcon(GlyphView.Kind.POWER) { showPowerMenu(it) }, LinearLayout.LayoutParams(dp(40), dp(40)))
         startPanel.addView(footer, LinearLayout.LayoutParams(MATCH, dp(if (tablet) 60 else 66)))
+        if (mac) {
+            footer.visibility = View.GONE
+            startScroll.setOnClickListener { closePanels() }
+            startContent.setOnClickListener { closePanels() }
+        }
 
         root.addView(startPanel, FrameLayout.LayoutParams(dp(320), dp(400)))
     }
@@ -717,7 +767,7 @@ class MainActivity : Activity() {
         inner.addView(cal, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(8) })
 
         calPanel = ScrollView(this).apply {
-            background = rounded(phoneFill(), dpf(26f), Th.p.stroke, dp(1))
+            background = if (Th.glass) glassBg(this, if (mac) 22f else 28f) else rounded(phoneFill(), dpf(26f), Th.p.stroke, dp(1))
             clipToOutline = true
             elevation = dpf(18f)
             visibility = View.GONE
@@ -729,7 +779,7 @@ class MainActivity : Activity() {
 
     private fun buildQsPanel() {
         qsPanel = ll(true).apply {
-            background = rounded(phoneFill(), dpf(26f), Th.p.stroke, dp(1))
+            background = if (Th.glass) glassBg(this, if (mac) 22f else 28f) else rounded(phoneFill(), dpf(26f), Th.p.stroke, dp(1))
             setPadding(dp(16), dp(16), dp(16), dp(10))
             clipToOutline = true
             elevation = dpf(18f)
@@ -795,8 +845,9 @@ class MainActivity : Activity() {
     private fun buildTaskbar() {
         val tbH = tbHeight()
         taskbar = FrameLayout(this).apply {
-            setBackgroundColor(Th.p.taskbar)
+            if (Th.glass) background = glassBg(this, if (mac) 24f else 30f) else setBackgroundColor(Th.p.taskbar)
             isClickable = true
+            if (mac) clipChildren = false
         }
         val tbGd = android.view.GestureDetector(this, object : android.view.GestureDetector.SimpleOnGestureListener() {
             override fun onDoubleTap(e: MotionEvent): Boolean {
@@ -810,8 +861,15 @@ class MainActivity : Activity() {
             false
         }
 
-        center = ll(false, Gravity.CENTER_VERTICAL)
-        startBtn = glyphButton(icon(GlyphView.Kind.START)) { toggleStart() }
+        center = if (mac) DockLayout(this) else ll(false, Gravity.CENTER_VERTICAL)
+        startBtn = if (mac) FrameLayout(this).apply {
+            background = ripple(dpf(10f))
+            addView(
+                ImageView(this@MainActivity).apply { setImageBitmap(launchpadBitmap(dp(96))) },
+                FrameLayout.LayoutParams(dp(tbIconDp()), dp(tbIconDp()), Gravity.CENTER)
+            )
+            setOnClickListener { toggleStart() }
+        } else glyphButton(icon(GlyphView.Kind.START)) { toggleStart() }
         startPill = View(this).apply {
             background = rounded(Th.accent, dpf(2f))
             visibility = View.INVISIBLE
@@ -849,7 +907,13 @@ class MainActivity : Activity() {
         trayWrap.addView(clock, LinearLayout.LayoutParams(WRAP, dp(40)))
 
         val bar = ll(false, Gravity.CENTER_VERTICAL)
-        if ((pi("tb_center", if (tablet) 1 else 0) == 1)) {
+        if (mac) {
+            // glyph tray dipindah ke menu bar
+            trayIcons.removeAllViews()
+            clock.removeAllViews()
+            bar.clipChildren = false
+            bar.addView(center, LinearLayout.LayoutParams(WRAP, MATCH))
+        } else if ((pi("tb_center", if (tablet) 1 else 0) == 1)) {
             bar.addView(Space(this), LinearLayout.LayoutParams(0, MATCH, 1f))
             bar.addView(center, LinearLayout.LayoutParams(WRAP, MATCH))
             bar.addView(trayWrap, LinearLayout.LayoutParams(0, MATCH, 1f))
@@ -857,10 +921,12 @@ class MainActivity : Activity() {
             bar.addView(center, LinearLayout.LayoutParams(0, MATCH, 1f))
             bar.addView(trayWrap, LinearLayout.LayoutParams(WRAP, MATCH))
         }
-        taskbar.addView(bar, FrameLayout.LayoutParams(MATCH, tbH, Gravity.TOP))
+        taskbar.addView(bar, FrameLayout.LayoutParams(if (mac) WRAP else MATCH, tbH, Gravity.TOP))
 
-        val divider = View(this).apply { setBackgroundColor(Th.p.stroke) }
-        taskbar.addView(divider, FrameLayout.LayoutParams(MATCH, 1, Gravity.TOP))
+        if (!Th.glass) {
+            val divider = View(this).apply { setBackgroundColor(Th.p.stroke) }
+            taskbar.addView(divider, FrameLayout.LayoutParams(MATCH, 1, Gravity.TOP))
+        }
 
         root.addView(taskbar, FrameLayout.LayoutParams(MATCH, WRAP, Gravity.BOTTOM))
 
@@ -880,6 +946,88 @@ class MainActivity : Activity() {
         tbShown = !autoHide()
     }
 
+    // ---------- menu bar gaya macOS ----------
+    private fun buildMenuBar() {
+        menuBar = FrameLayout(this).apply {
+            background = glassBg(this, 0f)
+            elevation = dpf(2f)
+        }
+        val row = ll(false, Gravity.CENTER_VERTICAL).apply { setPadding(dp(10), 0, dp(10), 0) }
+
+        fun label(text: String, bold: Boolean = false, onClick: (View) -> Unit): TextView =
+            tv(text, 13f, Th.p.text, bold).apply {
+                gravity = Gravity.CENTER
+                background = ripple(dpf(6f))
+                setPadding(dp(9), 0, dp(9), 0)
+                setOnClickListener { onClick(it) }
+            }
+
+        fun menu(anchorView: View, items: List<Pair<String, () -> Unit>>) {
+            closePanels()
+            val pm2 = PopupMenu(this, anchorView)
+            items.forEachIndexed { i, it -> pm2.menu.add(0, i, i, it.first) }
+            pm2.setOnMenuItemClickListener { mi ->
+                items[mi.itemId].second()
+                true
+            }
+            pm2.show()
+        }
+
+        row.addView(label("✦", true) { v ->
+            menu(v, listOf(
+                "Pengaturan Sistem…" act { openSettingsApp() },
+                "Kunci Layar" act { runGesture(1) },
+                "Muat Ulang Tampilan" act { recreate() },
+                "Beralih ke Windows 11" act { setStyle(0) },
+                "Beralih ke Windows 12" act { setStyle(1) }
+            ))
+        }, LinearLayout.LayoutParams(WRAP, MATCH))
+        row.addView(label("Berkas", true) { openOwnWindow(FilesActivity::class.java) }, LinearLayout.LayoutParams(WRAP, MATCH))
+        row.addView(label("Sunting") { v ->
+            menu(v, listOf(
+                "Wallpaper & Tampilan…" act { openSettingsApp() },
+                "Cari Aplikasi" act { openStart(true) }
+            ))
+        }, LinearLayout.LayoutParams(WRAP, MATCH))
+        row.addView(label("Tampilan") { v ->
+            menu(v, listOf(
+                "Mode Terang" act { prefs.edit().putInt("theme_mode", 1).apply(); Th.bump(this); recreate() },
+                "Mode Gelap" act { prefs.edit().putInt("theme_mode", 2).apply(); Th.bump(this); recreate() },
+                "Ikuti Sistem" act { prefs.edit().putInt("theme_mode", 0).apply(); Th.bump(this); recreate() }
+            ))
+        }, LinearLayout.LayoutParams(WRAP, MATCH))
+        if (tablet) {
+            row.addView(label("Jendela") { v ->
+                menu(v, listOf(
+                    "Berkas Baru" act { openOwnWindow(FilesActivity::class.java) },
+                    "Buka Launchpad" act { toggleStart() }
+                ))
+            }, LinearLayout.LayoutParams(WRAP, MATCH))
+            row.addView(label("Bantuan") { v ->
+                menu(v, listOf("Tentang Win Launcher" act {
+                    Toast.makeText(this, "Win Launcher ${BuildConfig.VERSION_NAME}", Toast.LENGTH_SHORT).show()
+                }))
+            }, LinearLayout.LayoutParams(WRAP, MATCH))
+        }
+        row.addView(Space(this), LinearLayout.LayoutParams(0, MATCH, 1f))
+
+        val ctl = ControlGlyph(this).apply { setOnClickListener { toggleQs() } }
+        row.addView(icon(GlyphView.Kind.SEARCH).apply { setOnClickListener { openStart(true) } },
+            LinearLayout.LayoutParams(dp(16), dp(16)).apply { rightMargin = dp(12) })
+        row.addView(netGlyph, LinearLayout.LayoutParams(dp(16), dp(16)).apply { rightMargin = dp(10) })
+        row.addView(battGlyph, LinearLayout.LayoutParams(dp(20), dp(20)).apply { rightMargin = dp(10) })
+        row.addView(ctl, LinearLayout.LayoutParams(dp(18), dp(18)).apply { rightMargin = dp(10) })
+        timeText.apply {
+            gravity = Gravity.CENTER
+            textSize = 13f
+            setOnClickListener { toggleCalendar() }
+        }
+        row.addView(timeText, LinearLayout.LayoutParams(WRAP, MATCH))
+
+        menuBar.addView(row, FrameLayout.LayoutParams(MATCH, dp(28), Gravity.BOTTOM))
+        root.addView(menuBar, FrameLayout.LayoutParams(MATCH, dp(28) + insT, Gravity.TOP))
+    }
+
     // ---------- layout ----------
     private fun applyLayout() {
         if (!::taskbar.isInitialized || !::startPanel.isInitialized ||
@@ -890,47 +1038,80 @@ class MainActivity : Activity() {
         val rh = if (root.height > 0) root.height else dm.heightPixels
         val tbH = tbHeight()
 
-        taskbar.setPadding(insL, 0, insR, insB)
-
         val hide = autoHide()
+        val availW0 = rw - insL - insR
+        if (Th.glass) {
+            taskbar.setPadding(if (mac) dp(10) else dp(8), 0, if (mac) dp(10) else dp(8), 0)
+            val tw = when {
+                mac -> WRAP
+                tablet -> min(availW0 - dp(32), dp(860))
+                else -> availW0 - dp(16)
+            }
+            taskbar.layoutParams = FrameLayout.LayoutParams(tw, WRAP, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply {
+                bottomMargin = insB + dp(8)
+                leftMargin = insL
+                rightMargin = insR
+            }
+        } else {
+            taskbar.setPadding(insL, 0, insR, insB)
+        }
         (desktop.layoutParams as FrameLayout.LayoutParams).setMargins(
-            insL + dp(4), insT + dp(8), insR, (if (hide) 0 else tbH) + insB
+            insL + dp(4), insT + dp(8) + mbH(), insR, (if (hide) 0 else tbH + tbExtra()) + insB
         )
         desktop.requestLayout()
         if (::edgeHandle.isInitialized) {
             (edgeHandle.layoutParams as FrameLayout.LayoutParams).bottomMargin = insB
             edgeHandle.requestLayout()
-            if (hide && !tbShown) taskbar.translationY = (tbH + insB + dp(2)).toFloat()
+            if (hide && !tbShown) taskbar.translationY = (tbH + insB + tbExtra() + dp(2)).toFloat()
             edgeHandle.visibility = if (hide && !tbShown) View.VISIBLE else View.GONE
         }
 
         val availW = rw - insL - insR
-        val baseBottom = tbH + insB + dp(12)
+        val baseBottom = tbH + insB + dp(12) + tbExtra()
         val bottom = max(baseBottom, if (imeH > 0) imeH + dp(8) else 0)
 
         val pw = if (tablet) min(dp(640), availW - dp(24)) else availW - dp(16)
         // HP potret: panel Start dibuat tinggi (hampir penuh) agar daftar aplikasi lega
         val ph = if (tablet) min(dp(720), rh - insT - bottom - dp(8))
         else min(dp(780), rh - insT - bottom - dp(12))
-        startPanel.layoutParams = FrameLayout.LayoutParams(pw, ph).apply {
-            gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
-            bottomMargin = bottom
-            leftMargin = insL
-            rightMargin = insR
+        if (mac) {
+            startPanel.layoutParams = FrameLayout.LayoutParams(MATCH, MATCH)
+            startPanel.setPadding(insL, insT + mbH(), insR, tbH + insB + tbExtra() + dp(8))
+        } else {
+            startPanel.layoutParams = FrameLayout.LayoutParams(pw, ph).apply {
+                gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
+                bottomMargin = bottom
+                leftMargin = insL
+                rightMargin = insR
+            }
         }
 
         val cw = min(dp(340), availW - dp(16))
         calPanel.layoutParams = FrameLayout.LayoutParams(cw, WRAP).apply {
-            gravity = Gravity.BOTTOM or Gravity.END
-            bottomMargin = baseBottom
+            if (mac) {
+                gravity = Gravity.TOP or Gravity.END
+                topMargin = insT + mbH() + dp(6)
+            } else {
+                gravity = Gravity.BOTTOM or Gravity.END
+                bottomMargin = baseBottom
+            }
             rightMargin = insR + dp(8)
         }
 
         val qw = min(dp(380), availW - dp(16))
-        qsPanel.layoutParams = FrameLayout.LayoutParams(qw, WRAP).apply {
-            gravity = Gravity.BOTTOM or Gravity.END
-            bottomMargin = baseBottom
+        qsPanel.layoutParams = FrameLayout.LayoutParams(if (mac) min(dp(340), availW - dp(16)) else qw, WRAP).apply {
+            if (mac) {
+                gravity = Gravity.TOP or Gravity.END
+                topMargin = insT + mbH() + dp(6)
+            } else {
+                gravity = Gravity.BOTTOM or Gravity.END
+                bottomMargin = baseBottom
+            }
             rightMargin = insR + dp(8)
+        }
+        if (::menuBar.isInitialized) {
+            menuBar.layoutParams = FrameLayout.LayoutParams(MATCH, insT + mbH(), Gravity.TOP)
+            menuBar.setPadding(insL, insT, insR, 0)
         }
     }
 
@@ -1013,9 +1194,16 @@ class MainActivity : Activity() {
         } catch (e: Exception) {
             pm.defaultActivityIcon
         }
-        d.setBounds(0, 0, size, size)
-        val cv = Canvas(bmp)
-        d.draw(cv)
+        val cv: Canvas
+        if (mac) {
+            val sq = macIcon(d, size)
+            cv = Canvas(bmp)
+            cv.drawBitmap(sq, 0f, 0f, null)
+        } else {
+            d.setBounds(0, 0, size, size)
+            cv = Canvas(bmp)
+            d.draw(cv)
+        }
         val n = if (pb("badges", true) && app.pkg != packageName) Badges.count(app.pkg) else 0
         if (n > 0) drawBadge(cv, size, n)
         bmp
@@ -1128,6 +1316,7 @@ class MainActivity : Activity() {
     private fun applyWallpaper() {
         wallpaperView.visibility = if (useSystemWallpaper) View.GONE else View.VISIBLE
         if (!useSystemWallpaper) wallpaperView.reloadPhoto()
+        if (Th.glass && ::root.isInitialized) root.post { refreshGlass() }
     }
 
     private fun openSettingsApp() {
@@ -1152,19 +1341,23 @@ class MainActivity : Activity() {
     private fun renderTaskbar() {
         if (!::center.isInitialized) return
         center.removeAllViews()
-        val btnLp = { LinearLayout.LayoutParams(dp(44), dp(40)) }
+        val btnLp = {
+            if (mac) LinearLayout.LayoutParams(dp(tbIconDp() + 12), dp(tbIconDp() + 12))
+            else LinearLayout.LayoutParams(dp(44), dp(40))
+        }
         center.addView(startBtn, btnLp())
-        val showSearch = pb("tb_search", true)
+        val showSearch = pb("tb_search", true) && !mac
         if (showSearch) center.addView(searchBtn, btnLp())
 
         val dm = resources.displayMetrics
         val rw = if (root.width > 0) root.width else dm.widthPixels
         val availDp = (rw - insL - insR) / dm.density
-        val trayDp = if (tablet) 170f else 110f
+        val trayDp = if (mac) 12f else if (tablet) 170f else 110f
         val centered = (pi("tb_center", if (tablet) 1 else 0) == 1)
         val room = if (centered) availDp - 2 * trayDp else availDp - trayDp
         val fixed = if (showSearch) 2 else 1
-        val maxIcons = max(0, ((room - fixed * 44f) / 44f).toInt())
+        val itemDp = if (mac) tbIconDp() + 12f else 44f
+        val maxIcons = max(0, ((room - fixed * itemDp) / itemDp).toInt())
 
         val pinned = taskbarPins.mapNotNull { byKey[it] }
         val openExtra = recents.mapNotNull { byKey[it] }
@@ -1188,8 +1381,11 @@ class MainActivity : Activity() {
             )
             if (isOpenWindow(app)) {
                 addView(
-                    View(this@MainActivity).apply { background = rounded(Th.accent, dpf(2f)) },
-                    FrameLayout.LayoutParams(dp(14), dp(3), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply {
+                    View(this@MainActivity).apply {
+                        background = rounded(if (mac) Th.withAlpha(Th.p.text, 0xCC) else Th.accent, dpf(2f))
+                    },
+                    if (mac) FrameLayout.LayoutParams(dp(4), dp(4), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL)
+                    else FrameLayout.LayoutParams(dp(14), dp(3), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply {
                         bottomMargin = dp(1)
                     }
                 )
@@ -1710,6 +1906,7 @@ class MainActivity : Activity() {
         val q = query.trim()
         when {
             q.isNotEmpty() -> renderSearch(q)
+            mac -> renderLaunchpad()
             mode == Mode.ALL -> renderAll()
             else -> renderPinned()
         }
@@ -1774,6 +1971,12 @@ class MainActivity : Activity() {
                 startContent.addView(gridOf(rec, 2) { recentCell(it) })
             }
         }
+    }
+
+    private fun renderLaunchpad() {
+        val cols = if (tablet) 7 else 4
+        startContent.addView(gridOf(apps, cols) { tile(it) })
+        startContent.addView(Space(this), LinearLayout.LayoutParams(MATCH, dp(24)))
     }
 
     private fun renderAll() {
@@ -1970,7 +2173,7 @@ class MainActivity : Activity() {
             if (tablet) setPadding(dp(4), dp(10), dp(4), dp(8)) else setPadding(dp(2), dp(12), dp(2), dp(10))
             background = ripple(dpf(16f))
         }
-        val iconPx = dp(if (tablet) 38 else 46)
+        val iconPx = dp(if (mac) (if (tablet) 60 else 56) else if (tablet) 38 else 46)
         v.addView(
             ImageView(this).apply { setImageBitmap(iconOf(app)) },
             LinearLayout.LayoutParams(iconPx, iconPx)
@@ -2401,7 +2604,7 @@ class MainActivity : Activity() {
         if (!::timeText.isInitialized) return
         val now = Date()
         val time = DateFormat.getTimeFormat(this).format(now)
-        timeText.text = time
+        timeText.text = if (mac) SimpleDateFormat("EEE d MMM  HH.mm", Locale.getDefault()).format(now) else time
         dateText.text = DateFormat.getDateFormat(this).format(now)
         calTime.text = time
         calDate.text = SimpleDateFormat("EEEE, d MMMM yyyy", Locale.getDefault()).format(now)

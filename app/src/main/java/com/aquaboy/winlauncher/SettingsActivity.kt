@@ -378,6 +378,9 @@ class SettingsActivity : Activity() {
         page("personalize", "Personalisasi", GlyphView.Kind.PERSONALIZE, null) {
             listOf(
                 SLink(GlyphView.Kind.BELL, "Waktu doa Katolik", "Pengingat, jam, dan nada lonceng") { goTo("prayer") },
+                SHeader("Gaya tampilan"),
+                SSegment(GlyphView.Kind.PERSONALIZE, "Gaya antarmuka", "Windows 11 (asli), Windows 12 (kaca melayang), atau macOS (menu bar, Dock, Launchpad)",
+                    listOf("Win 11", "Win 12", "macOS"), "ui_style", 0, after = { Th.bump(this) }),
                 SHeader("Tema"),
                 SCustom { themeTiles() },
                 SHeader("Warna aksen"),
@@ -581,8 +584,33 @@ class SettingsActivity : Activity() {
                 sys(GlyphView.Kind.UPDATE, "Periksa pembaruan sistem", "Buka pembaruan sistem Android", "android.settings.SYSTEM_UPDATE_SETTINGS", "android.settings.DEVICE_INFO_SETTINGS"),
                 SInfo("Versi Android", "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"),
                 SInfo("Patch keamanan", securityPatch()),
-                SInfo("Versi launcher", launcherVersion())
+                SInfo("Versi launcher", launcherVersion()),
+                SHeader("Pembaruan Win Launcher"),
+                SLink(GlyphView.Kind.UPDATE, "Periksa pembaruan Win Launcher", "Cek rilis terbaru di GitHub") { checkLauncherUpdate() },
+                SToggle(GlyphView.Kind.UPDATE, "Periksa otomatis", "Beri notifikasi bila ada versi baru (dicek saat launcher dibuka)", "update_auto", true),
+                SLink(GlyphView.Kind.UPDATE, "Repositori GitHub", Updater.repo(this).ifEmpty { "Belum diatur. Ketuk lalu isi pemilik/nama" }) {
+                    promptDialog("Repositori GitHub", Updater.repo(this), "pemilik/nama-repositori", "Simpan") { v ->
+                        prefs.edit().putString("update_repo", v.trim().removePrefix("https://github.com/").trim('/')).apply()
+                        showPage(current)
+                    }
+                }
             )
+        }
+    }
+
+    private fun checkLauncherUpdate() {
+        Toast.makeText(this, "Memeriksa pembaruan...", Toast.LENGTH_SHORT).show()
+        Updater.check(this) { r ->
+            when (r) {
+                is UpdateResult.Available -> showDialog(
+                    "Pembaruan tersedia",
+                    tv("Versi ${r.version} sudah dirilis (terpasang: ${launcherVersion()}).\n\n" + r.notes.take(400), 14f, Th.p.dim),
+                    "Unduh", "Nanti"
+                ) { Updater.openLink(this, r) }
+                is UpdateResult.Latest -> messageDialog("Sudah terbaru", "Win Launcher ${launcherVersion()} adalah versi terbaru.")
+                is UpdateResult.NoRepo -> messageDialog("Repositori belum diatur", "Isi alamat repositori GitHub (pemilik/nama) di baris di bawahnya.")
+                is UpdateResult.Failed -> messageDialog("Gagal memeriksa", r.message)
+            }
         }
     }
 
