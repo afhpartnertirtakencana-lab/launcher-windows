@@ -361,6 +361,10 @@ class MainActivity : Activity() {
     override fun dispatchKeyEvent(e: KeyEvent): Boolean {
         if (e.action == KeyEvent.ACTION_DOWN && e.repeatCount == 0) {
             val k = e.keyCode
+            if (e.isCtrlPressed && e.isShiftPressed && k == KeyEvent.KEYCODE_ESCAPE) {
+                openTaskManager()
+                return true
+            }
             if (e.isCtrlPressed && k == KeyEvent.KEYCODE_ESCAPE) {
                 if (panel == P_START) closePanels() else openStart(false)
                 return true
@@ -2106,7 +2110,48 @@ class MainActivity : Activity() {
         }.start()
     }
 
+    /** Perintah gaya "Run": kill <nama>, taskmgr, disk. */
+    private fun runCommands(q: String) {
+        val ql = q.trim().lowercase()
+        if (ql.startsWith("kill ")) {
+            val name = ql.removePrefix("kill ").trim()
+            if (name.isNotEmpty()) {
+                val hit = apps.filter { it.label.lowercase().contains(name) && it.pkg != packageName }.take(5)
+                startContent.addView(headerRow("Perintah", null, null))
+                if (hit.isEmpty()) {
+                    startContent.addView(tv("Tidak ada aplikasi bernama \"$name\".", 12f, Th.p.dim).apply {
+                        setPadding(dp(24), dp(4), dp(24), dp(8))
+                    })
+                }
+                for (a in hit) {
+                    startContent.addView(searchRow(GlyphView.Kind.CLOSE, "Tutup ${a.label}", "Hentikan proses latar belakangnya") {
+                        try {
+                            (getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager).killBackgroundProcesses(a.pkg)
+                        } catch (e: Exception) {
+                        }
+                        recents.removeAll { it.substringBefore('/') == a.pkg }
+                        save("recents", recents)
+                        renderTaskbar()
+                        Toast.makeText(this, "${a.label} ditutup", Toast.LENGTH_SHORT).show()
+                    })
+                }
+            }
+        }
+        val tools = ArrayList<Triple<String, String, () -> Unit>>()
+        if (listOf("task", "tm", "proses", "ram", "taskmgr").any { ql.startsWith(it) }) {
+            tools.add(Triple("Task Manager", "RAM, baterai, tutup aplikasi") { openTaskManager() })
+        }
+        if (listOf("disk", "wiztree", "penyimpanan", "storage", "ruang", "besar").any { ql.startsWith(it) }) {
+            tools.add(Triple("Peta penyimpanan", "Lihat apa yang memakan ruang") { openStorageMap() })
+        }
+        if (tools.isNotEmpty()) {
+            startContent.addView(headerRow("Alat", null, null))
+            for ((t, sub, act) in tools) startContent.addView(searchRow(GlyphView.Kind.SYSTEM, t, sub) { act() })
+        }
+    }
+
     private fun renderSearch(q: String) {
+        runCommands(q)
         // Kalkulator cepat: ketik mis. 12*(3+4)
         calc(q)?.let { r ->
             startContent.addView(headerRow("Kalkulator", null, null))
@@ -2373,9 +2418,13 @@ class MainActivity : Activity() {
         m.add(0, 2, 0, "Pengaturan Android")
         m.add(0, 3, 0, "Ganti launcher bawaan")
         m.add(0, 4, 0, "Muat ulang launcher")
+        m.add(0, 5, 0, "Task Manager")
+        m.add(0, 6, 0, "Peta penyimpanan")
         pop.setOnMenuItemClickListener { item ->
             try {
                 when (item.itemId) {
+                    5 -> openTaskManager()
+                    6 -> openStorageMap()
                     1 -> openSettingsApp()
                     2 -> startActivity(Intent(Settings.ACTION_SETTINGS))
                     3 -> startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
@@ -2390,6 +2439,24 @@ class MainActivity : Activity() {
             true
         }
         pop.show()
+    }
+
+    private fun openTaskManager() {
+        closePanels()
+        showTaskManager({
+            recents.mapNotNull { byKey[it] }.distinctBy { it.pkg }.take(12).map { a ->
+                TmApp(a.label, a.pkg, try { pm.getApplicationIcon(a.pkg) } catch (e: Exception) { null })
+            }
+        }) { pkg ->
+            recents.removeAll { it.substringBefore('/') == pkg }
+            save("recents", recents)
+            renderTaskbar()
+        }
+    }
+
+    private fun openStorageMap() {
+        closePanels()
+        showStorageMap()
     }
 
     private fun toggleDark() {

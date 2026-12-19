@@ -58,6 +58,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.random.Random
 
 /** Pemegang view untuk satu baris/sel pada daftar berkas. */
@@ -594,6 +595,13 @@ class FilesActivity : Activity() {
             addView(iconBtn(FmK.SELECT_ALL) { selectAll() }, lp(dp(40), dp(40)))
             addView(iconBtn(FmK.MORE) { showMoreMenu(it) }, lp(dp(40), dp(40)))
         }
+        tabScroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            overScrollMode = View.OVER_SCROLL_NEVER
+        }
+        tabBox = ll(false, Gravity.CENTER_VERTICAL).apply { setPadding(dp(10), dp(6), dp(10), dp(2)) }
+        tabScroll.addView(tabBox, FrameLayout.LayoutParams(WRAP, WRAP))
+        main.addView(tabScroll, LinearLayout.LayoutParams(MATCH, WRAP))
         val topFrame = FrameLayout(this)
         topFrame.addView(addrRow, FrameLayout.LayoutParams(MATCH, WRAP))
         topFrame.addView(selRow, FrameLayout.LayoutParams(MATCH, WRAP))
@@ -699,9 +707,111 @@ class FilesActivity : Activity() {
         return main
     }
 
+    // ---------- tab ----------
+    private class FmTab(var loc: String, val back: ArrayList<String> = ArrayList(), val fwd: ArrayList<String> = ArrayList())
+
+    private val tabs = ArrayList<FmTab>()
+    private var curTab = 0
+    private lateinit var tabScroll: HorizontalScrollView
+    private lateinit var tabBox: LinearLayout
+
+    private fun tabTitle(t: FmTab): String = when (t.loc) {
+        "home" -> "Beranda"
+        "trash" -> "Sampah"
+        else -> File(t.loc).name.ifEmpty { "Penyimpanan" }
+    }
+
+    private fun saveTab() {
+        if (tabs.isEmpty() || curTab >= tabs.size) return
+        val t = tabs[curTab]
+        t.loc = loc
+        t.back.clear()
+        t.back.addAll(backStack)
+        t.fwd.clear()
+        t.fwd.addAll(fwdStack)
+    }
+
+    private fun renderTabs() {
+        if (!::tabBox.isInitialized) return
+        if (tabs.isEmpty()) tabs.add(FmTab(loc))
+        tabs[curTab].loc = loc
+        tabBox.removeAllViews()
+        for ((i, t) in tabs.withIndex()) {
+            val active = i == curTab
+            val chip = ll(false, Gravity.CENTER_VERTICAL).apply {
+                background = rounded(if (active) Th.withAlpha(Th.accent, 0x33) else Th.p.card, dpf(14f),
+                    if (active) Th.withAlpha(Th.accent, 0x88) else Th.p.stroke, dp(1))
+                setPadding(dp(12), dp(5), dp(6), dp(5))
+                setOnClickListener { if (i != curTab) switchTab(i) }
+                setOnLongClickListener { closeTab(i); true }
+            }
+            chip.addView(tv(tabTitle(t), 12.5f, if (active) Th.accent else Th.p.text, active).apply {
+                maxLines = 1
+                maxWidth = dp(130)
+                ellipsize = android.text.TextUtils.TruncateAt.END
+            })
+            if (tabs.size > 1) {
+                chip.addView(tv("✕", 11f, Th.p.dim).apply {
+                    setPadding(dp(8), dp(2), dp(6), dp(2))
+                    setOnClickListener { closeTab(i) }
+                })
+            } else {
+                chip.setPadding(dp(12), dp(5), dp(12), dp(5))
+            }
+            tabBox.addView(chip, LinearLayout.LayoutParams(WRAP, WRAP).apply { rightMargin = dp(6) })
+        }
+        tabBox.addView(
+            tv("+", 16f, Th.p.text, true).apply {
+                gravity = Gravity.CENTER
+                background = rounded(Th.p.card, dpf(14f), Th.p.stroke, dp(1))
+                setPadding(dp(12), dp(2), dp(12), dp(2))
+                setOnClickListener { newTab() }
+            },
+            LinearLayout.LayoutParams(WRAP, WRAP)
+        )
+    }
+
+    private fun switchTab(i: Int) {
+        saveTab()
+        curTab = i
+        val t = tabs[i]
+        backStack.clear()
+        backStack.addAll(t.back)
+        fwdStack.clear()
+        fwdStack.addAll(t.fwd)
+        showLocation(t.loc)
+    }
+
+    private fun newTab() {
+        if (tabs.size >= 8) {
+            toast("Maksimal 8 tab")
+            return
+        }
+        saveTab()
+        tabs.add(FmTab(loc))
+        curTab = tabs.size - 1
+        backStack.clear()
+        fwdStack.clear()
+        showLocation(loc)
+    }
+
+    private fun closeTab(i: Int) {
+        if (tabs.size <= 1) return
+        saveTab()
+        tabs.removeAt(i)
+        curTab = if (i < curTab) curTab - 1 else min(curTab, tabs.size - 1)
+        val t = tabs[curTab]
+        backStack.clear()
+        backStack.addAll(t.back)
+        fwdStack.clear()
+        fwdStack.addAll(t.fwd)
+        showLocation(t.loc)
+    }
+
     // ---------- navigasi ----------
     private fun showLocation(target: String) {
         loc = target
+        renderTabs()
         stopSearchSilently()
         selected.clear()
         selectActive = false
