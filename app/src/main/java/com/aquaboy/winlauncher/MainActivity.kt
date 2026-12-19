@@ -1823,10 +1823,9 @@ class MainActivity : Activity() {
             maxLines = 2
             ellipsize = TextUtils.TruncateAt.END
             gravity = Gravity.CENTER
-            setShadowLayer(3f, 0f, 1f, 0x66000000)
             // Label diberi latar azure transparan (bukan hitam) agar terbaca di wallpaper terang maupun gelap.
             val az = Th.blend(Th.ACCENTS[Th.accentIdx].light, 0xFF06214D.toInt(), 0.25f)
-            background = rounded(Th.withAlpha(az, 0xB8), dpf(12f), 0x55FFFFFF, dp(1))
+            background = rounded(Th.withAlpha(az, 0xB8), dpf(12f))
             setPadding(dp(8), dp(2), dp(8), dp(2))
             maxWidth = dp(sizeDp + 38)
         }
