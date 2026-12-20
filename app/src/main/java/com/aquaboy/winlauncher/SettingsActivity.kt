@@ -608,7 +608,7 @@ class SettingsActivity : Activity() {
                 SInfo("Versi launcher", launcherVersion()),
                 SHeader("Pembaruan Win Launcher"),
                 SLink(GlyphView.Kind.UPDATE, "Periksa pembaruan Win Launcher", "Cek rilis terbaru di GitHub") { checkLauncherUpdate() },
-                SToggle(GlyphView.Kind.UPDATE, "Periksa otomatis", "Beri notifikasi bila ada versi baru (dicek saat launcher dibuka)", "update_auto", true),
+                SToggle(GlyphView.Kind.UPDATE, "Periksa otomatis", "Beri notifikasi bila ada versi baru (dicek saat launcher dibuka, paling cepat tiap 2 jam)", "update_auto", true),
                 SLink(GlyphView.Kind.UPDATE, "Repositori GitHub", Updater.repo(this).ifEmpty { "Belum diatur. Ketuk lalu isi pemilik/nama" }) {
                     promptDialog("Repositori GitHub", Updater.repo(this), "pemilik/nama-repositori", "Simpan") { v ->
                         prefs.edit().putString("update_repo", v.trim().removePrefix("https://github.com/").trim('/')).apply()

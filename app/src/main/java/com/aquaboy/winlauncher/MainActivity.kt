@@ -275,7 +275,15 @@ class MainActivity : Activity() {
 
     override fun onStart() {
         super.onStart()
-        Updater.autoCheck(this)
+        if (android.os.Build.VERSION.SDK_INT >= 33 && !prefs.getBoolean("notif_asked", false) &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            prefs.edit().putBoolean("notif_asked", true).apply()
+            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 72)
+        }
+        Updater.autoCheck(this) { r ->
+            island?.onNotification(packageName, "Pembaruan tersedia", "Win Launcher ${r.version} siap diunduh (Pengaturan > Tentang)")
+        }
         reg(timeReceiver, IntentFilter().apply {
             addAction(Intent.ACTION_TIME_TICK)
             addAction(Intent.ACTION_TIME_CHANGED)

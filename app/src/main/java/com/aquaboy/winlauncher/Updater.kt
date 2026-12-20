@@ -26,7 +26,7 @@ internal sealed class UpdateResult {
  */
 internal object Updater {
     private const val CHANNEL = "update_v1"
-    private const val EVERY_MS = 6L * 3600_000L
+    private const val EVERY_MS = 2L * 3600_000L
 
     fun repo(ctx: Context): String {
         val sp = ctx.getSharedPreferences(Th.PREFS, Context.MODE_PRIVATE)
@@ -100,17 +100,21 @@ internal object Updater {
     }
 
     /** Dipanggil saat launcher dibuka: periksa diam-diam (maksimal tiap 6 jam), beri notifikasi sekali per versi. */
-    fun autoCheck(ctx: Context) {
+    fun autoCheck(ctx: Context, onFound: ((UpdateResult.Available) -> Unit)? = null) {
         val sp = ctx.getSharedPreferences(Th.PREFS, Context.MODE_PRIVATE)
         if (!sp.getBoolean("update_auto", true)) return
         val now = System.currentTimeMillis()
         if (now - sp.getLong("update_last", 0L) < EVERY_MS) return
         if (repo(ctx).isEmpty()) return
-        sp.edit().putLong("update_last", now).apply()
         check(ctx) { r ->
-            if (r is UpdateResult.Available && sp.getString("update_notified", "") != r.version) {
-                sp.edit().putString("update_notified", r.version).apply()
-                notifyAvailable(ctx.applicationContext, r)
+            if (r !is UpdateResult.Failed) sp.edit().putLong("update_last", now).apply()
+            if (r is UpdateResult.Available) {
+                onFound?.invoke(r)
+                if (sp.getString("update_notified", "") != r.version) {
+                    if (notifyAvailable(ctx.applicationContext, r)) {
+                        sp.edit().putString("update_notified", r.version).apply()
+                    }
+                }
             }
         }
     }
@@ -122,9 +126,9 @@ internal object Updater {
         }
     }
 
-    private fun notifyAvailable(ctx: Context, r: UpdateResult.Available) {
+    private fun notifyAvailable(ctx: Context, r: UpdateResult.Available): Boolean {
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        if (!nm.areNotificationsEnabled()) return
+        if (!nm.areNotificationsEnabled()) return false
         if (Build.VERSION.SDK_INT >= 26) {
             nm.createNotificationChannel(NotificationChannel(CHANNEL, "Pembaruan Win Launcher", NotificationManager.IMPORTANCE_DEFAULT))
         }
@@ -142,6 +146,7 @@ internal object Updater {
             .setContentIntent(pi)
             .setAutoCancel(true)
         nm.notify(7501, b.build())
+        return true
     }
 }
 
