@@ -648,3 +648,18 @@ Task Manager	Task Manager
 Pil di atas	Pill at the top
 Dynamic Island	Dynamic Island
 Pengaturan cepat	Quick settings
+Bentuk ikon	Icon shape
+Ubah bentuk semua ikon aplikasi tanpa paket ikon	Change the shape of all app icons without an icon pack
+Asli	Original
+Bulat	Round
+Squircle	Squircle
+Kotak	Rounded square
+Latar ikon	Icon background
+Warna alas di belakang ikon (saat bentuk dipilih)	Backing color behind icons (when a shape is chosen)
+Otomatis	Automatic
+Putih	White
+Gelap	Dark
+Aksen	Accent
+Paket ikon	Icon pack
+Bawaan sistem	System default
+Ikon	Icons
