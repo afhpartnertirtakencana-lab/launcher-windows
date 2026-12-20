@@ -173,21 +173,21 @@ class SettingsActivity : Activity() {
                 // coba alternatif berikutnya
             }
         }
-        Toast.makeText(this, "Pengaturan ini tidak tersedia di perangkat Anda", Toast.LENGTH_SHORT).show()
+        L.toast(this, "Pengaturan ini tidak tersedia di perangkat Anda", Toast.LENGTH_SHORT).show()
     }
 
     private fun startIntent(i: Intent) {
         try {
             startActivity(i)
         } catch (e: Exception) {
-            Toast.makeText(this, "Tidak dapat membuka pengaturan ini", Toast.LENGTH_SHORT).show()
+            L.toast(this, "Tidak dapat membuka pengaturan ini", Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun copy(text: String) {
         val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         cm.setPrimaryClip(ClipData.newPlainText("Pengaturan", text))
-        Toast.makeText(this, "Disalin", Toast.LENGTH_SHORT).show()
+        L.toast(this, "Disalin", Toast.LENGTH_SHORT).show()
     }
 
     private fun deviceName(): String {
@@ -384,6 +384,18 @@ class SettingsActivity : Activity() {
                 SSegment(GlyphView.Kind.TASKBAR, "Posisi taskbar", "Win 12 dan macOS selalu di bawah; Tiling selalu di atas",
                     listOf("Bawah", "Atas"), "tb_pos", 0, after = { Th.bump(this) }),
                 SToggle(GlyphView.Kind.BELL, "Dynamic Island", "Pil di atas layar: notifikasi baru, kontrol musik, volume, senter. Perlu Akses notifikasi.", "island", true, { Th.bump(this) }),
+                SHeader("Ikon"),
+                SLink(GlyphView.Kind.APPS, "Paket ikon",
+                    (prefs.getString("icon_pack", "") ?: "").let { p ->
+                        if (p.isEmpty()) "Bawaan sistem" else IconPacks.installed(this).firstOrNull { it.pkg == p }?.label ?: p
+                    }) {
+                    showIconPackDialog(prefs.getString("icon_pack", "") ?: "") { pick ->
+                        prefs.edit().putString("icon_pack", pick).apply()
+                        Th.bump(this)
+                        recreate()
+                    }
+                },
+                SToggle(GlyphView.Kind.APPS, "Bentuk ikon tanpa tema", "Ikon aplikasi yang tidak ada di paket ikon diberi alas dan bentuk yang sama", "icon_fallback", true, { Th.bump(this) }),
                 SHeader("Tema"),
                 SCustom { themeTiles() },
                 SHeader("Warna aksen"),
@@ -451,7 +463,7 @@ class SettingsActivity : Activity() {
                 SLink(GlyphView.Kind.DELETE, "Hapus riwayat aplikasi terbaru", null) {
                     prefs.edit().remove("recents").apply()
                     bump()
-                    Toast.makeText(this, "Riwayat dihapus", Toast.LENGTH_SHORT).show()
+                    L.toast(this, "Riwayat dihapus", Toast.LENGTH_SHORT).show()
                 },
                 SHeader("Aplikasi disematkan"),
                 SCustom { pinManager("start") }
@@ -546,6 +558,8 @@ class SettingsActivity : Activity() {
                     )
                 },
                 sys(GlyphView.Kind.TIME, "Tanggal & waktu", "Zona waktu dan format jam", "android.settings.DATE_SETTINGS"),
+                SSegment(GlyphView.Kind.LANGUAGE, "Bahasa launcher", "Bahasa teks di launcher ini. Sebagian teks khusus (doa dan kalender liturgi) tetap Indonesia.",
+                    listOf("Otomatis", "Indonesia", "English"), "lang", 0, after = { Th.bump(this); recreate() }),
                 sys(GlyphView.Kind.LANGUAGE, "Bahasa & wilayah", "Bahasa tampilan dan format wilayah", "android.settings.LOCALE_SETTINGS"),
                 sys(GlyphView.Kind.MENU, "Keyboard", "Metode input dan ejaan", "android.settings.INPUT_METHOD_SETTINGS")
             )
@@ -602,7 +616,7 @@ class SettingsActivity : Activity() {
     }
 
     private fun checkLauncherUpdate() {
-        Toast.makeText(this, "Memeriksa pembaruan...", Toast.LENGTH_SHORT).show()
+        L.toast(this, "Memeriksa pembaruan...", Toast.LENGTH_SHORT).show()
         Updater.check(this) { r ->
             when (r) {
                 is UpdateResult.Available -> showDialog(
@@ -818,7 +832,7 @@ class SettingsActivity : Activity() {
             try {
                 startActivityForResult(Intent.createChooser(i, "Pilih foto"), reqPhoto)
             } catch (e: Exception) {
-                Toast.makeText(this, "Tidak ada aplikasi galeri", Toast.LENGTH_SHORT).show()
+                L.toast(this, "Tidak ada aplikasi galeri", Toast.LENGTH_SHORT).show()
             }
         })
         actions.addView(textButton("Ubah nama", false) {
@@ -864,7 +878,7 @@ class SettingsActivity : Activity() {
         try {
             startActivityForResult(i, reqBackupSave)
         } catch (e: Exception) {
-            Toast.makeText(this, "Pemilih berkas tidak tersedia", Toast.LENGTH_SHORT).show()
+            L.toast(this, "Pemilih berkas tidak tersedia", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -879,7 +893,7 @@ class SettingsActivity : Activity() {
             try {
                 startActivityForResult(i, reqBackupLoad)
             } catch (e: Exception) {
-                Toast.makeText(this, "Pemilih berkas tidak tersedia", Toast.LENGTH_SHORT).show()
+                L.toast(this, "Pemilih berkas tidak tersedia", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -889,7 +903,7 @@ class SettingsActivity : Activity() {
         try {
             startActivityForResult(Intent(Intent.ACTION_GET_CONTENT).setType("image/*"), code)
         } catch (e: Exception) {
-            Toast.makeText(this, "Pemilih gambar tidak tersedia", Toast.LENGTH_SHORT).show()
+            L.toast(this, "Pemilih gambar tidak tersedia", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -912,10 +926,10 @@ class SettingsActivity : Activity() {
                 bmp.recycle()
                 prefs.edit().putBoolean("syswp", false).apply()
                 Th.bump(this)
-                Toast.makeText(this, "Wallpaper disimpan", Toast.LENGTH_SHORT).show()
+                L.toast(this, "Wallpaper disimpan", Toast.LENGTH_SHORT).show()
                 showPage(current)
             } catch (e: Throwable) {
-                Toast.makeText(this, "Gagal memakai gambar itu", Toast.LENGTH_LONG).show()
+                L.toast(this, "Gagal memakai gambar itu", Toast.LENGTH_LONG).show()
             }
             return
         }
@@ -923,9 +937,9 @@ class SettingsActivity : Activity() {
             val uri = data?.data ?: return
             try {
                 contentResolver.openOutputStream(uri)?.use { Backup.export(this, it) }
-                Toast.makeText(this, "Pengaturan disimpan", Toast.LENGTH_LONG).show()
+                L.toast(this, "Pengaturan disimpan", Toast.LENGTH_LONG).show()
             } catch (e: Throwable) {
-                Toast.makeText(this, "Gagal menyimpan berkas", Toast.LENGTH_LONG).show()
+                L.toast(this, "Gagal menyimpan berkas", Toast.LENGTH_LONG).show()
             }
             return
         }
@@ -937,9 +951,9 @@ class SettingsActivity : Activity() {
                 -1
             }
             if (n < 0) {
-                Toast.makeText(this, "Berkas bukan cadangan Win Launcher yang valid", Toast.LENGTH_LONG).show()
+                L.toast(this, "Berkas bukan cadangan Win Launcher yang valid", Toast.LENGTH_LONG).show()
             } else {
-                Toast.makeText(this, "Pengaturan dipulihkan", Toast.LENGTH_LONG).show()
+                L.toast(this, "Pengaturan dipulihkan", Toast.LENGTH_LONG).show()
                 recreate()
             }
             return
@@ -949,7 +963,7 @@ class SettingsActivity : Activity() {
             if (uri != null && Profile.savePhoto(this, uri)) {
                 afterProfileChange()
             } else {
-                Toast.makeText(this, "Foto tidak dapat dibaca", Toast.LENGTH_SHORT).show()
+                L.toast(this, "Foto tidak dapat dibaca", Toast.LENGTH_SHORT).show()
             }
         }
     }

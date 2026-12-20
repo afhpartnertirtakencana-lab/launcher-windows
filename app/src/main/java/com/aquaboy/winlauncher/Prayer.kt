@@ -291,7 +291,7 @@ internal fun android.app.Activity.showPrayerDialog(s: Prayer.Slot, onSettings: (
     )
     readingApp()?.let { (label, intent) ->
         box.addView(linkText("Buka $label untuk teks lengkap  \u203A") {
-            try { startActivity(intent) } catch (e: Exception) { android.widget.Toast.makeText(this, "Tidak bisa membuka $label", android.widget.Toast.LENGTH_SHORT).show() }
+            try { startActivity(intent) } catch (e: Exception) { android.widget.L.toast(this, "Tidak bisa membuka $label", android.widget.Toast.LENGTH_SHORT).show() }
         })
     }
     box.addView(sv, android.widget.LinearLayout.LayoutParams(android.widget.LinearLayout.LayoutParams.MATCH_PARENT, h))

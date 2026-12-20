@@ -94,11 +94,11 @@ internal fun Activity.showTaskManager(apps: () -> List<TmApp>, onClosed: (String
             }
         }
         val clean = textButton("Bersihkan RAM", true) {
-            Toast.makeText(this, "Membersihkan…", Toast.LENGTH_SHORT).show()
+            L.toast(this, "Membersihkan…", Toast.LENGTH_SHORT).show()
             thread {
                 val r = Cleaner.clean(this)
                 Handler(Looper.getMainLooper()).post {
-                    Toast.makeText(
+                    L.toast(
                         this,
                         "${r.apps} aplikasi dihentikan, RAM kosong +${Formatter.formatFileSize(this, r.ramFreed)}",
                         Toast.LENGTH_LONG

@@ -144,6 +144,8 @@ object Th {
             }
         }
         onAccent = if (isDark && style != 5) Color.BLACK else Color.WHITE
+        L.load(ctx)
+        L.applyLocale()
     }
 
     /** Naikkan nomor revisi supaya launcher memuat ulang tampilannya. */
@@ -221,7 +223,7 @@ fun Context.ll(vertical: Boolean = false, grav: Int = Gravity.NO_GRAVITY): Linea
 
 fun Context.tv(text: String, sp: Float, color: Int = Th.p.text, bold: Boolean = false): TextView =
     TextView(this).apply {
-        this.text = text
+        this.text = L.tr(text)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
         setTextColor(color)
         typeface = if (bold) Typeface.create("sans-serif-medium", Typeface.NORMAL) else Typeface.SANS_SERIF

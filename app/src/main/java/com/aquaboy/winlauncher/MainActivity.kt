@@ -427,7 +427,7 @@ class MainActivity : Activity() {
         showDialog("Aplikasi sempat berhenti", box, "Salin", "Tutup") {
             val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             cm.setPrimaryClip(ClipData.newPlainText("crash", text))
-            Toast.makeText(this, "Laporan disalin", Toast.LENGTH_SHORT).show()
+            L.toast(this, "Laporan disalin", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -688,7 +688,7 @@ class MainActivity : Activity() {
         if (::scrim.isInitialized && scrim.visibility != View.GONE) return
         when (action) {
             1 -> if (!LockService.lock()) {
-                Toast.makeText(this, "Aktifkan dulu: Pengaturan > Personalisasi > Gestur > Izin kunci layar", Toast.LENGTH_LONG).show()
+                L.toast(this, "Aktifkan dulu: Pengaturan > Personalisasi > Gestur > Izin kunci layar", Toast.LENGTH_LONG).show()
             }
             2 -> openStart(false)
             3 -> openStart(true)
@@ -1027,7 +1027,7 @@ class MainActivity : Activity() {
                 items[mi.itemId].second()
                 true
             }
-            pm2.show()
+            pm2.tshow()
         }
 
         row.addView(label("✦", true) { v ->
@@ -1062,7 +1062,7 @@ class MainActivity : Activity() {
             }, LinearLayout.LayoutParams(WRAP, MATCH))
             row.addView(label("Bantuan") { v ->
                 menu(v, listOf("Tentang Win Launcher" act {
-                    Toast.makeText(this, "Win Launcher ${BuildConfig.VERSION_NAME}", Toast.LENGTH_SHORT).show()
+                    L.toast(this, "Win Launcher ${BuildConfig.VERSION_NAME}", Toast.LENGTH_SHORT).show()
                 }))
             }, LinearLayout.LayoutParams(WRAP, MATCH))
         }
@@ -1259,6 +1259,11 @@ class MainActivity : Activity() {
         prefs.edit().remove("recents").apply()
     }
 
+    private val iconPack: IconPacks.Loaded? by lazy {
+        val p = prefs.getString("icon_pack", "") ?: ""
+        if (p.isEmpty()) null else IconPacks.load(this, p)
+    }
+
     private fun iconOf(app: AppEntry): Bitmap = icons.getOrPut(app.key) {
         val size = dp(64)
         val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
@@ -1268,7 +1273,16 @@ class MainActivity : Activity() {
             pm.defaultActivityIcon
         }
         val cv: Canvas
-        if (mac) {
+        val pack = iconPack
+        val themed = if (pack != null) IconPacks.drawableFor(pack, app.cn) else null
+        if (themed != null) {
+            themed.setBounds(0, 0, size, size)
+            cv = Canvas(bmp)
+            themed.draw(cv)
+        } else if (pack != null && pb("icon_fallback", true)) {
+            cv = Canvas(bmp)
+            IconPacks.drawFallback(pack, d, cv, size, app.key)
+        } else if (mac) {
             val sq = macIcon(d, size)
             cv = Canvas(bmp)
             cv.drawBitmap(sq, 0f, 0f, null)
@@ -1361,7 +1375,7 @@ class MainActivity : Activity() {
             }
         } catch (e: Throwable) {
             val why = (e.javaClass.simpleName + " " + (e.message ?: "")).take(140)
-            Toast.makeText(this, "Tidak dapat membuka ${app.label}: $why", Toast.LENGTH_LONG).show()
+            L.toast(this, "Tidak dapat membuka ${app.label}: $why", Toast.LENGTH_LONG).show()
         }
         recents.remove(app.key)
         recents.add(0, app.key)
@@ -1498,12 +1512,12 @@ class MainActivity : Activity() {
         try {
             renderDeskIcons()
         } catch (e: Throwable) {
-            Toast.makeText(this, "Gagal menata ikon desktop", Toast.LENGTH_SHORT).show()
+            L.toast(this, "Gagal menata ikon desktop", Toast.LENGTH_SHORT).show()
         }
         try {
             widgetLayer?.render()
         } catch (e: Throwable) {
-            Toast.makeText(this, "Widget gagal ditampilkan", Toast.LENGTH_SHORT).show()
+            L.toast(this, "Widget gagal ditampilkan", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -1792,7 +1806,7 @@ class MainActivity : Activity() {
             }
             true
         }
-        pop.show()
+        pop.tshow()
     }
 
     private fun renameFolder(id: String) {
@@ -1856,7 +1870,7 @@ class MainActivity : Activity() {
                     }
                     true
                 }
-                pop.show()
+                pop.tshow()
                 true
             }
             row!!.addView(cell, LinearLayout.LayoutParams(0, WRAP, 1f))
@@ -2182,7 +2196,7 @@ class MainActivity : Activity() {
                         recents.removeAll { it.substringBefore('/') == a.pkg }
                         save("recents", recents)
                         renderTaskbar()
-                        Toast.makeText(this, "${a.label} ditutup", Toast.LENGTH_SHORT).show()
+                        L.toast(this, "${a.label} ditutup", Toast.LENGTH_SHORT).show()
                     })
                 }
             }
@@ -2208,7 +2222,7 @@ class MainActivity : Activity() {
             startContent.addView(searchRow(GlyphView.Kind.PLUS, "= $r", "Ketuk untuk menyalin hasil") {
                 val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 cm.setPrimaryClip(ClipData.newPlainText("hasil", r))
-                Toast.makeText(this, "Hasil disalin", Toast.LENGTH_SHORT).show()
+                L.toast(this, "Hasil disalin", Toast.LENGTH_SHORT).show()
             })
         }
         val res = searchResults(q)
@@ -2246,7 +2260,7 @@ class MainActivity : Activity() {
                         Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/search?q=" + Uri.encode(q)))
                     )
                 } catch (e: Exception) {
-                    Toast.makeText(this@MainActivity, "Tidak ada peramban", Toast.LENGTH_SHORT).show()
+                    L.toast(this@MainActivity, "Tidak ada peramban", Toast.LENGTH_SHORT).show()
                 }
                 closePanels()
             }
@@ -2386,7 +2400,7 @@ class MainActivity : Activity() {
                         save("hidden", h)
                         loadApps()
                         refreshAll()
-                        Toast.makeText(
+                        L.toast(
                             this,
                             if (nowHidden) "Disembunyikan. Kelola di Pengaturan > Aplikasi > Aplikasi tersembunyi"
                             else "Ditampilkan lagi",
@@ -2404,11 +2418,11 @@ class MainActivity : Activity() {
                     5 -> startActivity(Intent(Intent.ACTION_DELETE, Uri.fromParts("package", app.pkg, null)))
                 }
             } catch (e: Exception) {
-                Toast.makeText(this, "Aksi tidak tersedia", Toast.LENGTH_SHORT).show()
+                L.toast(this, "Aksi tidak tersedia", Toast.LENGTH_SHORT).show()
             }
             true
         }
-        pop.show()
+        pop.tshow()
     }
 
     private fun showDesktopMenu() {
@@ -2446,7 +2460,7 @@ class MainActivity : Activity() {
                     8 -> {
                         prefs.edit().remove("deskpos").apply()
                         renderDesktop()
-                        Toast.makeText(this, "Ikon desktop disusun otomatis", Toast.LENGTH_SHORT).show()
+                        L.toast(this, "Ikon desktop disusun otomatis", Toast.LENGTH_SHORT).show()
                     }
                     5 -> {
                         loadApps()
@@ -2454,11 +2468,11 @@ class MainActivity : Activity() {
                     }
                 }
             } catch (e: Exception) {
-                Toast.makeText(this, "Aksi tidak tersedia", Toast.LENGTH_SHORT).show()
+                L.toast(this, "Aksi tidak tersedia", Toast.LENGTH_SHORT).show()
             }
             true
         }
-        pop.show()
+        pop.tshow()
     }
 
     private fun showPowerMenu(anchorView: View) {
@@ -2484,11 +2498,11 @@ class MainActivity : Activity() {
                     }
                 }
             } catch (e: Exception) {
-                Toast.makeText(this, "Aksi tidak tersedia", Toast.LENGTH_SHORT).show()
+                L.toast(this, "Aksi tidak tersedia", Toast.LENGTH_SHORT).show()
             }
             true
         }
-        pop.show()
+        pop.tshow()
     }
 
     private fun openTaskManager() {
@@ -2632,7 +2646,7 @@ class MainActivity : Activity() {
             startActivity(Intent(action))
             closePanels()
         } catch (e: Exception) {
-            Toast.makeText(this, "Pengaturan tidak tersedia", Toast.LENGTH_SHORT).show()
+            L.toast(this, "Pengaturan tidak tersedia", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -2726,7 +2740,7 @@ class MainActivity : Activity() {
             }
         } else if (!askedWriteSettings) {
             askedWriteSettings = true
-            Toast.makeText(this, "Izinkan perubahan pengaturan sistem untuk mengatur kecerahan", Toast.LENGTH_LONG).show()
+            L.toast(this, "Izinkan perubahan pengaturan sistem untuk mengatur kecerahan", Toast.LENGTH_LONG).show()
             try {
                 startActivity(Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:$packageName")))
             } catch (e: Exception) {

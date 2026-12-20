@@ -170,7 +170,7 @@ class FilesActivity : Activity() {
     private val fileAdapter = FmAdapter()
 
     // ---------- util ----------
-    private fun toast(m: String) = Toast.makeText(this, m, Toast.LENGTH_SHORT).show()
+    private fun toast(m: String) = L.toast(this, m, Toast.LENGTH_SHORT).show()
 
     private fun lp(
         w: Int, h: Int, weight: Float = 0f,
@@ -1559,7 +1559,7 @@ class FilesActivity : Activity() {
             }
             true
         }
-        m.show()
+        m.tshow()
     }
 
     private fun showSortMenu(anchor: View) {
@@ -1595,7 +1595,7 @@ class FilesActivity : Activity() {
             }
             true
         }
-        m.show()
+        m.tshow()
     }
 
     private fun showViewMenu(anchor: View) {
@@ -1607,7 +1607,7 @@ class FilesActivity : Activity() {
             setViewMode(mi.itemId - 100)
             true
         }
-        m.show()
+        m.tshow()
     }
 
     private fun showMoreMenu(anchor: View) {
@@ -1661,7 +1661,7 @@ class FilesActivity : Activity() {
             }
             true
         }
-        m.show()
+        m.tshow()
     }
 
     private fun currentFolderItem(): List<FmItem> {
@@ -1710,7 +1710,7 @@ class FilesActivity : Activity() {
             }
             true
         }
-        m.show()
+        m.tshow()
     }
 
     // ---------- dialog ----------

@@ -168,7 +168,7 @@ internal class WidgetLayer(
             try {
                 renderOne(it)
             } catch (e: Throwable) {
-                Toast.makeText(act, "Widget ${it.type.label} gagal: ${e.javaClass.simpleName} ${e.message ?: ""}".take(120), Toast.LENGTH_LONG).show()
+                L.toast(act, "Widget ${it.type.label} gagal: ${e.javaClass.simpleName} ${e.message ?: ""}".take(120), Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -303,7 +303,7 @@ internal class WidgetLayer(
         WStore.save(prefs, items, key)
         if (!silent) {
             relayout()
-            Toast.makeText(act, "Widget dirapikan", Toast.LENGTH_SHORT).show()
+            L.toast(act, "Widget dirapikan", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -398,8 +398,8 @@ internal class WidgetLayer(
             }
             true
         }
-        pop.show()
-        Toast.makeText(act, "Tahan lalu geser untuk memindahkan", Toast.LENGTH_SHORT).show()
+        pop.tshow()
+        L.toast(act, "Tahan lalu geser untuk memindahkan", Toast.LENGTH_SHORT).show()
     }
 
     /** Dialog dengan penggeser lebar dan tinggi; ukuran widget berubah langsung saat digeser. */
@@ -617,7 +617,7 @@ internal class WidgetLayer(
                         upd()
                         val ram = if (r.ramFreed >= 1_000_000L) "RAM bertambah ${fmtSize(r.ramFreed)}" else "RAM sudah cukup bersih"
                         val cache = if (r.cacheFreed > 0) ", cache launcher ${fmtSize(r.cacheFreed)} dibersihkan" else ""
-                        Toast.makeText(act, ram + cache, Toast.LENGTH_LONG).show()
+                        L.toast(act, ram + cache, Toast.LENGTH_LONG).show()
                     }
                 }.start()
             }
@@ -641,7 +641,7 @@ internal class WidgetLayer(
                 // coba cadangan berikutnya
             }
         }
-        Toast.makeText(act, "Tidak dapat membuka pengaturan ini", Toast.LENGTH_SHORT).show()
+        L.toast(act, "Tidak dapat membuka pengaturan ini", Toast.LENGTH_SHORT).show()
     }
 
     private fun buildTools(): Pair<View, () -> Unit> {
@@ -669,7 +669,7 @@ internal class WidgetLayer(
                     cm.getCameraCharacteristics(it).get(android.hardware.camera2.CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
                 }
                 if (id == null) {
-                    Toast.makeText(act, "Perangkat ini tidak punya lampu senter", Toast.LENGTH_SHORT).show()
+                    L.toast(act, "Perangkat ini tidak punya lampu senter", Toast.LENGTH_SHORT).show()
                 } else {
                     torchOn = !torchOn
                     cm.setTorchMode(id, torchOn)
@@ -679,7 +679,7 @@ internal class WidgetLayer(
                 }
             } catch (e: Throwable) {
                 torchOn = false
-                Toast.makeText(act, "Senter tidak dapat dinyalakan", Toast.LENGTH_SHORT).show()
+                L.toast(act, "Senter tidak dapat dinyalakan", Toast.LENGTH_SHORT).show()
             }
         }
         button(GlyphView.Kind.NET, "Wi-Fi") { _, _ ->
@@ -944,7 +944,7 @@ internal class WidgetLayer(
             act.promptDialog("Kota untuk cuaca", prefs.getString("weather_city", "Jakarta") ?: "", "Nama kota", "Cari") { q ->
                 val name = q.trim()
                 if (name.isNotEmpty()) {
-                    Toast.makeText(act, "Mencari $name…", Toast.LENGTH_SHORT).show()
+                    L.toast(act, "Mencari $name…", Toast.LENGTH_SHORT).show()
                     Thread {
                         val j = fetchJson(
                             "https://geocoding-api.open-meteo.com/v1/search?name=" + java.net.URLEncoder.encode(name, "UTF-8") +
@@ -953,7 +953,7 @@ internal class WidgetLayer(
                         val r = j?.optJSONArray("results")?.optJSONObject(0)
                         act.runOnUiThread {
                             if (r == null) {
-                                Toast.makeText(act, "Kota \"$name\" tidak ditemukan", Toast.LENGTH_LONG).show()
+                                L.toast(act, "Kota \"$name\" tidak ditemukan", Toast.LENGTH_LONG).show()
                             } else {
                                 prefs.edit()
                                     .putString("weather_city", r.optString("name", name))
@@ -1019,7 +1019,7 @@ internal class WidgetLayer(
                 try {
                     act.startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 } catch (e: Throwable) {
-                    Toast.makeText(act, "Pengaturan tidak tersedia", Toast.LENGTH_SHORT).show()
+                    L.toast(act, "Pengaturan tidak tersedia", Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -1417,7 +1417,7 @@ internal class WidgetLayer(
         act.readingApp()?.let { (label, intent) ->
             box.addView(act.linkText("Buka $label (bacaan dan doa)  \u203A") {
                 dlg?.dismiss()
-                try { act.startActivity(intent) } catch (e: Exception) { Toast.makeText(act, "Tidak bisa membuka $label", Toast.LENGTH_SHORT).show() }
+                try { act.startActivity(intent) } catch (e: Exception) { L.toast(act, "Tidak bisa membuka $label", Toast.LENGTH_SHORT).show() }
             })
         }
         box.addView(act.linkText("Cari bacaan hari ini di web  \u203A") {
@@ -1428,7 +1428,7 @@ internal class WidgetLayer(
                     Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://www.google.com/search?q=" + java.net.URLEncoder.encode(q, "UTF-8")))
                 )
             } catch (e: Exception) {
-                Toast.makeText(act, "Tidak ada peramban untuk membuka pencarian", Toast.LENGTH_SHORT).show()
+                L.toast(act, "Tidak ada peramban untuk membuka pencarian", Toast.LENGTH_SHORT).show()
             }
         })
         dlg = act.showDialog("Kalender liturgi", box, null, "Tutup")
@@ -1479,7 +1479,7 @@ internal class WidgetLayer(
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     )
                 } catch (e: Exception) {
-                    Toast.makeText(act, "Aplikasi kalender tidak ditemukan", Toast.LENGTH_SHORT).show()
+                    L.toast(act, "Aplikasi kalender tidak ditemukan", Toast.LENGTH_SHORT).show()
                 }
             }
         }
