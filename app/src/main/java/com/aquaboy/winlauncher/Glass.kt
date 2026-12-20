@@ -310,3 +310,59 @@ internal class DockLayout(ctx: Context) : LinearLayout(ctx) {
         }
     }
 }
+
+/** Ikon dengan bentuk pilihan: 1 bulat, 2 squircle, 3 kotak membulat. bg: 0 otomatis, 1 putih, 2 gelap, 3 aksen. */
+internal fun shapedIcon(d: Drawable, size: Int, shape: Int, bg: Int, accent: Int): Bitmap {
+    val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+    val cv = Canvas(bmp)
+    val inset = size * 0.04f
+    val rect = RectF(inset, inset, size - inset, size - inset)
+    val path = when (shape) {
+        1 -> Path().apply { addOval(rect, Path.Direction.CW) }
+        3 -> Path().apply { addRoundRect(rect, size * 0.2f, size * 0.2f, Path.Direction.CW) }
+        else -> squirclePath(rect)
+    }
+    val bgColor = when (bg) {
+        1 -> 0xFFFFFFFF.toInt()
+        2 -> 0xFF1E2430.toInt()
+        3 -> accent
+        else -> 0
+    }
+    val p = Paint(Paint.ANTI_ALIAS_FLAG)
+    cv.save()
+    cv.clipPath(path)
+    val adaptive = Build.VERSION.SDK_INT >= 26 && d is AdaptiveIconDrawable
+    if (adaptive) {
+        val ad = d as AdaptiveIconDrawable
+        val ls = (rect.width() * 1.30f).toInt()
+        val l = (rect.centerX() - ls / 2f).toInt()
+        val t = (rect.centerY() - ls / 2f).toInt()
+        if (bgColor != 0) {
+            p.color = bgColor
+            cv.drawRect(rect, p)
+        } else {
+            ad.background?.let {
+                it.setBounds(l, t, l + ls, t + ls)
+                it.draw(cv)
+            }
+        }
+        ad.foreground?.let {
+            it.setBounds(l, t, l + ls, t + ls)
+            it.draw(cv)
+        }
+    } else {
+        if (bgColor != 0) {
+            p.color = bgColor
+            cv.drawRect(rect, p)
+        } else {
+            p.shader = LinearGradient(0f, rect.top, 0f, rect.bottom, 0xFFFFFFFF.toInt(), 0xFFDCE3EE.toInt(), Shader.TileMode.CLAMP)
+            cv.drawRect(rect, p)
+            p.shader = null
+        }
+        val pad = rect.width() * 0.16f
+        d.setBounds((rect.left + pad).toInt(), (rect.top + pad).toInt(), (rect.right - pad).toInt(), (rect.bottom - pad).toInt())
+        d.draw(cv)
+    }
+    cv.restore()
+    return bmp
+}

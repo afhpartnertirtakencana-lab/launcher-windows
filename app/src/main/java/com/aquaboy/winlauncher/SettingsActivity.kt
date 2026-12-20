@@ -395,6 +395,10 @@ class SettingsActivity : Activity() {
                         recreate()
                     }
                 },
+                SSegment(GlyphView.Kind.APPS, "Bentuk ikon", "Ubah bentuk semua ikon aplikasi tanpa paket ikon",
+                    listOf("Asli", "Bulat", "Squircle", "Kotak"), "icon_shape", 0, after = { Th.bump(this) }),
+                SSegment(GlyphView.Kind.APPS, "Latar ikon", "Warna alas di belakang ikon (saat bentuk dipilih)",
+                    listOf("Otomatis", "Putih", "Gelap", "Aksen"), "icon_bg", 0, after = { Th.bump(this) }),
                 SToggle(GlyphView.Kind.APPS, "Bentuk ikon tanpa tema", "Ikon aplikasi yang tidak ada di paket ikon diberi alas dan bentuk yang sama", "icon_fallback", true, { Th.bump(this) }),
                 SHeader("Tema"),
                 SCustom { themeTiles() },

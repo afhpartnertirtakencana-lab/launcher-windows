@@ -1282,6 +1282,10 @@ class MainActivity : Activity() {
         } else if (pack != null && pb("icon_fallback", true)) {
             cv = Canvas(bmp)
             IconPacks.drawFallback(pack, d, cv, size, app.key)
+        } else if (pi("icon_shape", 0) != 0) {
+            val sq = shapedIcon(d, size, pi("icon_shape", 0), pi("icon_bg", 0), Th.accent)
+            cv = Canvas(bmp)
+            cv.drawBitmap(sq, 0f, 0f, null)
         } else if (mac) {
             val sq = macIcon(d, size)
             cv = Canvas(bmp)
