@@ -1,0 +1,650 @@
+Acara kalender HP dalam 7 hari ke depan	Phone calendar events for the next 7 days
+Adaptor AC	AC adapter
+Agenda	Agenda
+Aksen	Accent
+Aksen mengikuti warna aksen; lainnya digambar tajam sampai 4K	Accent follows your accent color; others are drawn sharp up to 4K
+Akses cepat	Quick access
+Akses notifikasi	Notification access
+Akses semua file untuk File Manager	All files access for File Manager
+Aksesibilitas	Accessibility
+Aksi tidak tersedia	Action not available
+Aktif	On
+Aktif. Layar bisa dimatikan dengan ketuk dua kali	On. Double-tap turns the screen off
+Aktif: pengingat berbunyi tepat pada menitnya	On: reminders sound exactly on the minute
+Aktifkan dan atur penghemat baterai	Turn on and set up battery saver
+Aktifkan dulu: Pengaturan > Personalisasi > Gestur > Izin kunci layar	Enable first: Settings > Personalization > Gestures > Lock screen permission
+Aktifkan jendela freeform	Enable freeform windows
+Aktifkan waktu doa ini	Enable this prayer time
+Akun	Accounts
+Akun & sinkronisasi	Accounts & sync
+Akun Google dan akun lain	Google and other accounts
+Akun lokal	Local account
+Alarm tepat waktu	Exact alarms
+Alat	Tools
+Aplikasi	Apps
+Aplikasi APK	APK apps
+Aplikasi bacaan dan doa	Reading and prayer app
+Aplikasi default	Default apps
+Aplikasi di taskbar	Apps on taskbar
+Aplikasi dibuka sebagai jendela yang bisa digeser, bukan layar penuh	Apps open as movable windows instead of full screen
+Aplikasi disematkan	Pinned apps
+Aplikasi kalender tidak ditemukan	Calendar app not found
+Aplikasi sempat berhenti	The app stopped unexpectedly
+Aplikasi terpasang	Installed apps
+Aplikasi tersembunyi	Hidden apps
+Aplikasi yang baru dibuka	Recently opened apps
+Aplikasi yang baru dibuka akan muncul di sini.	Recently opened apps will appear here.
+Aplikasi yang baru dipakai	Recently used apps
+Aplikasi yang paling banyak memakai daya	Apps using the most power
+Arsip	Archives
+Arsitektur CPU	CPU architecture
+Atas	Top
+Atribut	Attributes
+Atur jam	Set time
+Atur ulang pin Start, taskbar, dan desktop	Reset Start, taskbar and desktop pins
+Badai petir	Thunderstorm
+Badge di ikon aplikasi	Badges on app icons
+Badge notifikasi	Notification badges
+Bagikan	Share
+Bagikan koneksi internet	Share internet connection
+Bahasa	Language
+Bahasa & wilayah	Language & region
+Bahasa tampilan dan format wilayah	Display language and regional format
+Baik	Good
+Balik pilihan	Invert selection
+Bantuan	Help
+Baru	New
+Batal	Cancel
+Baterai	Battery
+Bawah	Bottom
+Begini bunyi pengingat waktu doa Anda.	This is how your prayer-time reminder sounds.
+Belum ada aplikasi yang disematkan.	No apps pinned yet.
+Belum ada folder akses cepat.	No quick access folders yet.
+Belum ada tugas.	No tasks yet.
+Belum ada waktu doa aktif	No active prayer times
+Belum ada.	None yet.
+Belum aktif. Ketuk, lalu aktifkan Win Launcher di Aksesibilitas	Not active. Tap, then enable Win Launcher in Accessibility
+Belum diatur. Ketuk lalu isi pemilik/nama	Not set. Tap and enter owner/name
+Belum diizinkan, pengingat bisa terlambat beberapa menit. Ketuk untuk mengizinkan	Not allowed; reminders may be a few minutes late. Tap to allow
+Beralih ke Windows 11	Switch to Windows 11
+Beralih ke Windows 12	Switch to Windows 12
+Beralih ke mode gelap	Switch to dark mode
+Beralih ke mode terang	Switch to light mode
+Beranda	Home
+Berapa hari lagi menuju tanggal penting	Days left until an important date
+Berawan sebagian	Partly cloudy
+Beri notifikasi bila ada versi baru (dicek saat launcher dibuka)	Notify when a new version is available (checked when the launcher opens)
+Berikan izin	Grant permission
+Berisi	Contains
+Berkabut	Foggy
+Berkas	File
+Berkas Baru	New File
+Berkas bukan cadangan Win Launcher yang valid	Not a valid Win Launcher backup file
+Berkas teks	Text file
+Berkas teks baru	New text file
+Berkas yang baru dibuka akan muncul di sini.	Recently opened files will appear here.
+Bersihkan RAM	Clean RAM
+Besar	Large
+Biru	Blue
+Bluetooth	Bluetooth
+Bluetooth & perangkat	Bluetooth & devices
+Buat	Create
+Bubarkan folder	Dissolve folder
+Buka	Open
+Buka File Manager	Open File Manager
+Buka Launchpad	Open Launchpad
+Buka dalam jendela	Open in window
+Buka dengan	Open with
+Buka di Pengaturan	Open in Settings
+Buka folder	Open folder
+Buka pembaruan sistem Android	Open Android system update
+Buka semua aplikasi dalam jendela	Open all apps in windows
+Butuh akses notifikasi	Notification access needed
+Cadangkan & pulihkan tampilan	Back up & restore appearance
+Cari	Search
+Cari Aplikasi	Search Apps
+Cari bacaan hari ini di web  ›	Search today's reading on the web  ›
+Cari pengaturan	Search settings
+Catatan	Notes
+Catatan singkat, ketuk untuk mengubah	Quick note, tap to edit
+Cek rilis terbaru di GitHub	Check the latest release on GitHub
+Cerah	Clear
+Cerah berawan	Mostly clear
+Coba nada sekarang	Try the tone now
+Contoh: Natal	Example: Christmas
+Copot pemasangan	Uninstall
+Cuaca	Weather
+Data cuaca tidak terbaca	Weather data unreadable
+Data seluler	Mobile data
+Daya & baterai	Power & battery
+Desktop	Desktop
+Detail	Details
+Di area kosong desktop (bukan di ikon atau widget)	On an empty area of the desktop (not on icons or widgets)
+Di area kosong taskbar	On an empty area of the taskbar
+Di desktop, geser satu jari cepat ke atas	On the desktop, swipe up quickly with one finger
+Dibatalkan	Cancelled
+Dipakai untuk slider kecerahan di Quick Settings	Used for the brightness slider in Quick Settings
+Diperlukan agar File Manager dapat membaca seluruh penyimpanan	Required so File Manager can read all storage
+Dipilih	Selected
+Direkomendasikan	Recommended
+Disalin	Copied
+Disematkan	Pinned
+Disembunyikan. Kelola di Pengaturan > Aplikasi > Aplikasi tersembunyi	Hidden. Manage in Settings > Apps > Hidden apps
+Ditampilkan lagi	Shown again
+Dokumen	Documents
+Dokumen baru.txt	New document.txt
+Efek	Effects
+Efek transparansi	Transparency effects
+Ekstrak ZIP	Extract ZIP
+Ekstrak di sini	Extract here
+Entri ZIP tidak valid	Invalid ZIP entry
+File terbaru	Recent files
+Folder	Folder
+Folder baru	New folder
+Folder berkas	File folders
+Folder ini kosong	This folder is empty
+Folder lebih dulu	Folders first
+Folder tidak dapat dibagikan	Folders cannot be shared
+Folder tujuan berada di dalam folder sumber	The destination folder is inside the source folder
+Foto tidak dapat dibaca	The photo cannot be read
+Gading	Ivory
+Gagal memakai gambar itu	Could not use that image
+Gagal memeriksa	Check failed
+Gagal menata ikon desktop	Could not arrange desktop icons
+Gagal menyimpan berkas	Could not save the file
+Gambar	Images
+Gambar wallpaper landscape	Landscape wallpaper image
+Gambar wallpaper potret	Portrait wallpaper image
+Ganti foto	Change photo
+Ganti launcher bawaan	Change default launcher
+Ganti nama	Rename
+Ganti nama folder	Rename folder
+Ganti wallpaper sistem	Change system wallpaper
+Ganti wallpaper sistem…	Change system wallpaper…
+Gaya antarmuka	Interface style
+Gaya dan ukuran teks subtitle	Subtitle text style and size
+Gaya tampilan	Display style
+Gelap	Dark
+Gerimis	Drizzle
+Geser dua jari ke bawah	Swipe down with two fingers
+Geser ke atas buka Start	Swipe up to open Start
+Gestur	Gestures
+Getar	Vibrate
+Grafit	Graphite
+Gunakan wallpaper bawaan	Use built-in wallpaper
+Gunakan wallpaper sistem	Use system wallpaper
+Halaman Tentang ponsel/tablet bawaan	The built-in About phone/tablet page
+Halaman pengaturan	Settings pages
+Hanya jumlah notifikasi yang dihitung, isinya tidak dibaca	Only the count of notifications is used; their content is not read
+Hanya-baca	Read-only
+Hapus	Delete
+Hapus dari daftar terbuka	Remove from open list
+Hapus dari desktop	Remove from desktop
+Hapus foto	Remove photo
+Hapus gambar wallpaper	Remove wallpaper image
+Hapus permanen	Delete permanently
+Hapus permanen (tanpa Keranjang)	Delete permanently (skip Recycle Bin)
+Hapus pilihan aplikasi	Clear app choice
+Hapus riwayat	Clear history
+Hapus riwayat aplikasi terbaru	Clear recent apps history
+Hapus widget	Remove widget
+Hari ini	Today
+Hasil disalin	Result copied
+Hasil pencarian	Search results
+Hemat baterai	Battery saver
+Hemat daya	Power saving
+Hentikan proses latar belakangnya	Stop its background process
+Hijau	Green
+Hitam	Black
+Hitung mundur	Countdown
+Hotspot & tethering	Hotspot & tethering
+Hujan lebat	Heavy rain
+Hujan ringan	Light rain
+Hujan sedang	Moderate rain
+Ikon besar	Large icons
+Ikon desktop disusun otomatis	Desktop icons arranged automatically
+Ikon di desktop	Desktop icons
+Ikon pintasan di layar utama	Shortcut icons on the home screen
+Ikon sedang	Medium icons
+Ikuti Sistem	Follow System
+Ikuti sistem	Follow system
+Indigo	Indigo
+Info	Info
+Info aplikasi	App info
+Info perangkat Android	Android device info
+Isi alamat repositori GitHub (pemilik/nama) di baris di bawahnya.	Enter the GitHub repository (owner/name) in the row below.
+Izin aplikasi dan dasbor privasi	App permissions and privacy dashboard
+Izin kunci layar	Lock screen permission
+Izin ubah pengaturan sistem	Modify system settings permission
+Izin, penyimpanan, dan paksa berhenti	Permissions, storage and force stop
+Izinkan akses ke semua berkas agar File Explorer dapat menampilkan isi penyimpanan.	Allow access to all files so File Explorer can show your storage.
+Izinkan akses notifikasi	Allow notification access
+Izinkan pemasangan APK untuk aplikasi tertentu	Allow APK installs for specific apps
+Izinkan perubahan pengaturan sistem untuk mengatur kecerahan	Allow system settings changes to control brightness
+Jalur tidak ditemukan	Path not found
+Jam	Clock
+Jam Kerahiman Ilahi	Divine Mercy Hour
+Jam bawaan	Built-in clock
+Jam digital dan tanggal	Digital clock and date
+Jam dunia	World clock
+Jaringan	Network
+Jaringan & internet	Network & internet
+Jaringan nirkabel	Wireless network
+Jaringan seluler	Mobile network
+Jendela	Window
+Jendela mengambang	Floating windows
+Jenis	Type
+Jika tombolnya abu-abu: Info aplikasi > titik tiga > Izinkan setelan terbatas	If the button is greyed out: App info > three dots > Allow restricted settings
+Judul hitung mundur	Countdown title
+Jumat	Friday
+Jumlah kolom aplikasi	Number of app columns
+Kalender	Calendar
+Kalender bulan	Month calendar
+Kalender liturgi	Liturgical calendar
+Kalender satu bulan penuh	A full month calendar
+Kalkulator	Calculator
+Kamera	Camera
+Kamis	Thursday
+Kartu SD / USB	SD card / USB
+Keamanan	Security
+Kecepatan jaringan	Network speed
+Kecepatan unduh dan unggah	Download and upload speed
+Kecerahan, mode malam, ukuran layar dan font	Brightness, night mode, screen and font size
+Kecil	Small
+Kelola	Manage
+Kelola semua aplikasi	Manage all apps
+Keluarkan dari folder	Remove from folder
+Kembali ke wallpaper bawaan sesuai warna aksen	Back to the built-in wallpaper that follows your accent color
+Kembalikan	Restore
+Kembalikan tampilan persis seperti saat disimpan	Restore the appearance exactly as saved
+Kembalikan tata letak default	Restore default layout
+Kembalikan tata letak?	Restore layout?
+Kembalikan teks bawaan	Restore default text
+Keranjang Sampah	Recycle Bin
+Keranjang Sampah kosong	Recycle Bin is empty
+Kernel	Kernel
+Kesehatan baterai	Battery health
+Ketepatan waktu	Timing accuracy
+Ketik di sini untuk mencari	Type here to search
+Ketuk aplikasi untuk menyembunyikan atau menampilkannya	Tap an app to hide or show it
+Ketuk dua kali di desktop	Double-tap on the desktop
+Ketuk dua kali di taskbar	Double-tap on the taskbar
+Ketuk lalu aktifkan untuk launcher ini	Tap, then enable for this launcher
+Ketuk untuk menambah tugas	Tap to add a task
+Ketuk untuk mengatur	Tap to set
+Ketuk untuk mengatur tanggal	Tap to set the date
+Ketuk untuk mengizinkan akses kalender	Tap to allow calendar access
+Ketuk untuk menulis catatan	Tap to write a note
+Ketuk untuk menyalin hasil	Tap to copy the result
+Keyboard	Keyboard
+Keyboard aktif dan metode input	Active keyboards and input methods
+Kiri	Left
+Kirim satu notifikasi contoh	Send a sample notification
+Kolom cari cepat ke menu Start	Quick search box in the Start menu
+Kolom, rekomendasi, aplikasi tersemat	Columns, recommendations, pinned apps
+Kompres ke ZIP	Compress to ZIP
+Koneksi pribadi virtual	Virtual private network
+Koneksi saat ini	Current connection
+Kontrol musik yang sedang diputar	Now-playing music controls
+Kosongkan	Empty
+Kosongkan Keranjang	Empty Recycle Bin
+Kosongkan Keranjang Sampah	Empty Recycle Bin
+Kota untuk cuaca	City for weather
+Kunci	Lock
+Kunci Layar	Lock Screen
+Kunci layar	Lock screen
+Kunci layar, sidik jari, enkripsi	Screen lock, fingerprint, encryption
+Kurangi animasi launcher	Reduce launcher animations
+Lainnya	More
+Lanjut	Continue
+Laporan disalin	Report copied
+Latar belakang	Background
+Launcher bawaan	Default launcher
+Layanan cetak	Print services
+Layanan lokasi	Location services
+Layar	Display
+Lebar	Wide
+Lepas aplikasi bacaan	Unset reading app
+Lepas dari Start	Unpin from Start
+Lepas dari taskbar	Unpin from taskbar
+Level dan status pengisian daya	Charge level and status
+Lihat apa yang memakan ruang	See what is taking up space
+Lokasi	Location
+Lonceng	Bell
+Lonceng, nada notifikasi bawaan, atau tanpa suara	Bell, default notification tone, or silent
+Maju	Forward
+Maksimal 8 tab	Maximum 8 tabs
+Mati	Off
+Matikan semua koneksi nirkabel	Turn off all wireless connections
+Matikan transisi panel (kebalikan dari Animasi)	Turn off panel transitions (opposite of Animations)
+Matikan untuk memakai wallpaper bawaan sesuai warna aksen	Turn off to use the built-in wallpaper that follows your accent color
+Mawar	Rose
+Membersihkan…	Cleaning…
+Membuka panel pengaturan cepat dan notifikasi	Opens the quick settings and notification panel
+Memeriksa pembaruan...	Checking for updates...
+Memindahkan	Moving
+Memindahkan ke Keranjang	Moving to Recycle Bin
+Memindai…	Scanning…
+Memori	Memory
+Memori (RAM)	Memory (RAM)
+Memuat…	Loading…
+Memulihkan	Restoring
+Mencari…	Searching…
+Mendung	Overcast
+Mengekstrak	Extracting
+Menghapus	Deleting
+Menghitung…	Calculating…
+Mengisi daya	Charging
+Mengompres	Compressing
+Mengosongkan	Emptying
+Menyalin	Copying
+Menyiapkan…	Preparing…
+Merah	Red
+Merah muda	Pink
+Merek	Brand
+Metode input dan ejaan	Input method and spelling
+Minggu	Sunday
+Mode Gelap	Dark Mode
+Mode Terang	Light Mode
+Mode gelap	Dark mode
+Mode pesawat	Airplane mode
+Model	Model
+Muat Ulang Tampilan	Reload View
+Muat ulang launcher	Reload launcher
+Musik	Music
+Musik tidak tersedia	Music not available
+Nada	Tone
+Nada pengingat	Reminder tone
+Nada sistem	System tone
+Naik	Up
+Nama	Name
+Nama folder	Folder name
+Nama kota	City name
+Nama perangkat	Device name
+Nama sudah dipakai	Name already in use
+Nama tidak boleh kosong	Name cannot be empty
+Nama tidak boleh mengandung karakter /	Name cannot contain the / character
+Nama tidak valid	Invalid name
+Nanti	Later
+Nirkabel	Wireless
+Nomor build	Build number
+Notifikasi	Notifications
+Notifikasi aplikasi dan jangan ganggu	App notifications and Do Not Disturb
+Notifikasi baru	New notification
+Notifikasi dan nada pada jam doa yang aktif	Notifications and tones at active prayer times
+Offline	Offline
+Operator dan roaming	Carrier and roaming
+Opsi pengembang > Aktifkan jendela freeform, lalu mulai ulang tablet	Developer options > Enable freeform windows, then restart the tablet
+Oranye	Orange
+Otomatis	Automatic
+Otomatis menyesuaikan ukuran layar	Automatically fits the screen size
+Panel Start dan taskbar tembus pandang	Translucent Start panel and taskbar
+Pasang aplikasi dari sumber lain	Install apps from other sources
+Patch keamanan	Security patch
+Pemakaian RAM, ketuk untuk membersihkan RAM	RAM usage, tap to clean RAM
+Pemakaian data seluler dan Wi-Fi	Mobile data and Wi-Fi usage
+Pemakaian penyimpanan internal	Internal storage usage
+Pembaca layar, kontras, dan kontrol interaksi	Screen reader, contrast and interaction controls
+Pembaruan	Updates
+Pembaruan Win Launcher	Win Launcher updates
+Pembaruan tersedia	Update available
+Pembayaran dan berbagi dekat	Payments and nearby sharing
+Pemilih berkas tidak tersedia	File picker not available
+Pemilih gambar tidak tersedia	Image picker not available
+Pemulihan	Restore
+Pemutar musik	Music player
+Pencarian	Search
+Pencarian tidak tersedia di Keranjang Sampah	Search is not available in the Recycle Bin
+Pengaturan	Settings
+Pengaturan Android	Android Settings
+Pengaturan Sistem…	System Settings…
+Pengaturan dipulihkan	Settings restored
+Pengaturan disimpan	Settings saved
+Pengaturan ini tidak tersedia di perangkat Anda	This setting is not available on your device
+Pengaturan tidak tersedia	Settings not available
+Pengguna	Users
+Pengguna ganda dan profil	Multiple users and profiles
+Penggunaan baterai	Battery usage
+Penggunaan data	Data usage
+Pengingat	Reminders
+Pengingat waktu doa	Prayer-time reminders
+Pengingat waktu doa dengan bunyi lonceng	Prayer-time reminder with bell sound
+Pengingat waktu doa dengan nada notifikasi bawaan	Prayer-time reminder with default notification tone
+Pengingat waktu doa tanpa suara	Silent prayer-time reminder
+Pengingat, jam, dan nada lonceng	Reminders, times and bell tones
+Penuh	Full
+Penyimpanan	Storage
+Penyimpanan Android	Android storage
+Penyimpanan internal	Internal storage
+Peramban, telepon, SMS, dan lainnya	Browser, phone, SMS and more
+Perangkat	Device
+Perangkat dan drive	Devices and drives
+Perangkat ini	This device
+Perangkat ini tidak punya lampu senter	This device has no flashlight
+Perangkat tersambung	Connected devices
+Perataan ikon taskbar	Taskbar icon alignment
+Perataan, ukuran ikon, tombol cari	Alignment, icon size, search button
+Periksa otomatis	Check automatically
+Periksa pembaruan Win Launcher	Check for Win Launcher updates
+Periksa pembaruan sistem	Check for system updates
+Peringatan	Warning
+Perintah	Commands
+Personalisasi	Personalization
+Personalisasi tema warna wallpaper	Personalize theme, colors and wallpaper
+Pesawat	Airplane
+Peta penyimpanan	Storage map
+Pil di atas layar: notifikasi baru, kontrol musik, volume, senter. Perlu Akses notifikasi.	A pill at the top of the screen: new notifications, music controls, volume, flashlight. Needs Notification access.
+Pilih aplikasi bacaan	Choose reading app
+Pilih aplikasi layar beranda	Choose home screen app
+Pilih aplikasi seperti eKatolik; tombol pintasannya muncul di jendela doa dan kalender liturgi	Choose an app like eKatolik; its shortcut button appears in the prayer window and liturgical calendar
+Pilih berkas	Choose file
+Pilih berkas atau folder terlebih dahulu	Select a file or folder first
+Pilih foto	Choose photo
+Pilih gambar dari galeri atau wallpaper	Choose an image from the gallery or wallpapers
+Pilih satu berkas	Select one file
+Pilih satu berkas ZIP	Select one ZIP file
+Pilih semua	Select all
+Pilih wallpaper	Choose wallpaper
+Pintasan cepat	Quick shortcuts
+Posisi taskbar	Taskbar position
+Potong	Cut
+Printer	Printers
+Privasi & izin	Privacy & permissions
+Privasi & keamanan	Privacy & security
+Produsen	Manufacturer
+Properti	Properties
+Pulihkan	Restore
+Pulihkan pengaturan	Restore settings
+Putar lagu di aplikasi musik	Play the song in the music app
+Putih	White
+RAM sudah cukup bersih	RAM is already clean enough
+RAM terpasang	Installed RAM
+RAM, baterai, tutup aplikasi	RAM, battery, close apps
+Rabu	Wednesday
+Rapikan widget	Tidy up widgets
+Repositori GitHub	GitHub repository
+Repositori belum diatur	Repository not set
+Rincian per kategori dan bersihkan ruang	Breakdown by category and free up space
+Riwayat dihapus	History cleared
+Ruang penyimpanan dan memori	Storage space and memory
+Rusak	Damaged
+Sabtu	Saturday
+Salin	Copy
+Salin laporan ini dan kirim ke pengembang agar masalahnya bisa diperbaiki.	Copy this report and send it to the developer so the problem can be fixed.
+Salin semua detail di atas ke clipboard	Copy all details above to the clipboard
+Salin spesifikasi	Copy specifications
+Salju	Snow
+Sambungkan dan kelola perangkat Bluetooth	Connect and manage Bluetooth devices
+Sampah	Trash
+Sedang	Medium
+Sedang diputar	Now playing
+Segarkan	Refresh
+Sekarang	Now
+Sekarang · ketuk untuk membaca doa	Now · tap to read the prayer
+Selasa	Tuesday
+Selesai	Done
+Sematkan ke Start	Pin to Start
+Sematkan ke taskbar	Pin to taskbar
+Sembunyikan bilah navigasi Android	Hide the Android navigation bar
+Sembunyikan dari daftar aplikasi	Hide from app list
+Semua aplikasi	All apps
+Semua aplikasi  ›	All apps  ›
+Semua aplikasi sudah ditambahkan.	All apps have been added.
+Semua item di Keranjang Sampah akan dihapus permanen.	All items in the Recycle Bin will be permanently deleted.
+Semua pengaturan tampilan saat ini akan diganti dengan isi berkas cadangan. Lanjutkan?	All current appearance settings will be replaced by the backup file. Continue?
+Semua pin Start, taskbar, dan desktop akan diatur ulang ke default.	All Start, taskbar and desktop pins will be reset to default.
+Senin	Monday
+Senja	Dusk
+Senter	Flashlight
+Senter tidak dapat dinyalakan	The flashlight could not be turned on
+Senter, Wi-Fi, Bluetooth, dan volume	Flashlight, Wi-Fi, Bluetooth and volume
+Senyap	Silent
+Setelan	Settings
+Simpan	Save
+Simpan pengaturan	Save settings
+Sistem	System
+Spesifikasi perangkat	Device specifications
+Spesifikasi perangkat dan versi	Device specifications and version
+Status	Status
+Status baterai, hemat baterai	Battery status, battery saver
+Status tidak diketahui	Unknown status
+Suara	Sound
+Subtitle	Subtitle
+Sudah dipilih	Already selected
+Sudah terbaru	Up to date
+Suhu	Temperature
+Suhu dan kondisi cuaca kota pilihan	Temperature and weather of the chosen city
+Sumber daya	Resources
+Sunting	Edit
+Susun ikon otomatis	Auto-arrange icons
+Tahan lalu geser untuk memindahkan	Hold and drag to move
+Tambah	Add
+Tambah akun	Add account
+Tambah aplikasi	Add app
+Tambah widget	Add widget
+Tambah widget lewat tekan-lama pada desktop → Tambah widget	Add widgets by long-pressing the desktop → Add widget
+Tambah widget…	Add widget…
+Tambahkan ke desktop	Add to desktop
+Tampil - ketuk untuk menyembunyikan	Shown - tap to hide
+Tampilan	View
+Tampilkan berkas tersembunyi	Show hidden files
+Tampilkan di daftar aplikasi	Show in app list
+Tampilkan ekstensi	Show extensions
+Tampilkan ikon desktop	Show desktop icons
+Tampilkan layar ke perangkat lain	Cast screen to another device
+Tampilkan rekomendasi	Show recommendations
+Tampilkan tanggal	Show date
+Tampilkan tombol cari di taskbar	Show search button on taskbar
+Tampilkan widget desktop	Show desktop widgets
+Tanggal & waktu	Date & time
+Tanggal di bawah jam (tablet)	Date below the clock (tablet)
+Tanggal diubah	Date modified
+Tanggal hari ini	Today's date
+Tata letak	Layout
+Tegangan	Voltage
+Tegangan berlebih	Over voltage
+Teknologi	Technology
+Teks doa (bisa Anda ubah atau tempel dari Puji Syukur)	Prayer text (you can edit it or paste from a prayer book)
+Teks lengkap	Full text
+Telusuri file dan folder	Browse files and folders
+Tema	Theme
+Tema, taskbar, Start, desktop, widget, nama dan foto akun ke satu berkas	Theme, taskbar, Start, desktop, widgets, account name and photo into one file
+Tempel	Paste
+Tengah	Center
+Tentang	About
+Tentang Win Launcher	About Win Launcher
+Terang	Light
+Terhubung	Connected
+Terhubung melalui Ethernet	Connected via Ethernet
+Terhubung melalui Wi-Fi	Connected via Wi-Fi
+Terhubung melalui data seluler	Connected via mobile data
+Terlalu dingin	Too cold
+Terlalu panas	Overheated
+Terpakai	Used
+Tersedia	Available
+Tersembunyi	Hidden
+Tersembunyi - ketuk untuk menampilkan	Hidden - tap to show
+Tidak ada	None
+Tidak ada acara 7 hari ke depan	No events in the next 7 days
+Tidak ada aplikasi galeri	No gallery app
+Tidak ada aplikasi untuk membuka berkas ini	No app to open this file
+Tidak ada aplikasi yang cocok.	No matching apps.
+Tidak ada koneksi internet	No internet connection
+Tidak ada musik diputar	No music playing
+Tidak ada peramban	No browser
+Tidak ada peramban untuk membuka pencarian	No browser to open the search
+Tidak bisa membaca folder ini (izin akses berkas belum diberikan?)	Cannot read this folder (file access permission not granted?)
+Tidak bisa terhubung ke internet.	Cannot connect to the internet.
+Tidak dapat membagikan berkas	Cannot share the file
+Tidak dapat membuat berkas	Cannot create the file
+Tidak dapat membuat folder	Cannot create the folder
+Tidak dapat membuka berkas	Cannot open the file
+Tidak dapat membuka folder ini.\nPeriksa izin akses berkas.	Cannot open this folder.\nCheck the file access permission.
+Tidak dapat membuka pengaturan ini	Cannot open this setting
+Tidak dapat membuka pengaturan izin	Cannot open the permission settings
+Tidak dapat mengganti nama	Cannot rename
+Tidak diketahui	Unknown
+Tidak mengisi daya	Not charging
+Tidak terhubung	Not connected
+Tidak tersedia	Not available
+Tindakan	Actions
+Tinggi	Tall
+Tombol aksesibilitas abu-abu?	Accessibility button greyed out?
+Tombol cari	Search button
+Tombol navigasi sistem disembunyikan agar layar lebih luas; geser dari tepi bawah untuk memunculkannya sementara	The system navigation buttons are hidden for more screen space; swipe from the bottom edge to show them temporarily
+Total	Total
+Tugas baru	New task
+Tulis catatan	Write a note
+Turun	Down
+Tutup	Close
+USB, Bluetooth, Cast, dan lainnya	USB, Bluetooth, Cast and more
+Ubah nama	Rename
+Ubah nama akun	Rename account
+Ubah ukuran widget	Resize widget
+Ubah ukuran…	Resize…
+Ukuran	Size
+Ukuran besar	Large size
+Ukuran font dan ukuran tampilan	Font size and display size
+Ukuran ikon	Icon size
+Ukuran kecil	Small size
+Ukuran sedang	Medium size
+Ukuran teks & tampilan	Text size & display
+Unduh	Download
+Unduhan	Downloads
+Ungu	Purple
+Untuk HP mendatar (dipakai bila wallpaper sistem mati)	For landscape phone (used when system wallpaper is off)
+Untuk HP tegak (dipakai bila wallpaper sistem mati)	For portrait phone (used when system wallpaper is off)
+Urutkan	Sort
+Versi Android	Android version
+Versi launcher	Launcher version
+Volume, nada dering, mode senyap	Volume, ringtone, silent mode
+WIB, WITA, WIT, Mekkah, dan London	WIB, WITA, WIT, Mecca and London
+Waktu & bahasa	Time & language
+Waktu doa	Prayer times
+Waktu doa (lonceng)	Prayer times (bell)
+Waktu doa (nada sistem)	Prayer times (system tone)
+Waktu doa (senyap)	Prayer times (silent)
+Waktu doa Katolik	Catholic prayer times
+Waktu doa Katolik berikutnya dengan hitung mundur	Next Catholic prayer time with countdown
+Wallpaper & Tampilan…	Wallpaper & Appearance…
+Wallpaper bawaan	Default wallpaper
+Wallpaper disimpan	Wallpaper saved
+Warna	Color
+Warna aksen	Accent color
+Widget dirapikan	Widgets tidied up
+Widget gagal ditampilkan	Widget could not be displayed
+Win 11 (asli), Win 12 (kaca melayang), macOS, Tiling (bar atas, gelap), Aero (kaca biru), Ruby (garnet), Gading (terang, emas). Tiling, Aero, Ruby, dan Gading memakai warna tema sendiri.	Win 11 (original), Win 12 (floating glass), macOS, Tiling (top bar, dark), Aero (blue glass), Ruby (garnet), Ivory (light, gold). Tiling, Aero, Ruby and Ivory use their own theme colors.
+Win 12 dan macOS selalu di bawah; Tiling selalu di atas	Win 12 and macOS are always at the bottom; Tiling is always at the top
+Zona waktu dan format jam	Time zone and clock format
+\nKetuk untuk membersihkan	\nTap to clean
+✝ Kalender liturgi	✝ Liturgical calendar
+✝ Waktu doa	✝ Prayer time
+hari lagi	days left
+hari yang lalu	days ago
+sedang berlangsung	in progress
+‹  Kembali	‹  Back
+↑ Naik	↑ Up
+Task Manager	Task Manager
+Pil di atas	Pill at the top
+Dynamic Island	Dynamic Island
+Pengaturan cepat	Quick settings
