@@ -663,3 +663,14 @@ Aksen	Accent
 Paket ikon	Icon pack
 Bawaan sistem	System default
 Ikon	Icons
+Dock kaca melayang	Floating glass dock
+Taskbar berbentuk dock kaca transparan yang melayang, apa pun gaya antarmukanya (menggantikan posisi atas)	A floating transparent glass dock taskbar, whatever the interface style (replaces top position)
+Sembunyikan taskbar otomatis	Auto-hide taskbar
+Taskbar turun sendiri dan muncul lagi saat mouse/jari ke tepi bawah (tidak berlaku bila taskbar di atas)	The taskbar slides away on its own and returns when the mouse/finger touches the bottom edge (not when the taskbar is on top)
+Pratinjau jendela	Window preview
+Tahan atau arahkan mouse ke ikon jendela terbuka untuk melihat gambar langsungnya (hanya jendela File Explorer dan Pengaturan)	Long-press or hover an open window icon to see its live picture (File Explorer and Settings windows only)
+Klik untuk membuka jendela	Click to open the window
+Belum ada gambar. Buka jendelanya sekali dulu.	No picture yet. Open the window once first.
+Android tidak mengizinkan pratinjau jendela aplikasi lain.	Android does not allow previews of other apps' windows.
+Lainnya…	More…
+Buka	Open
