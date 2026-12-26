@@ -452,6 +452,9 @@ class SettingsActivity : Activity() {
             listOf(
                 SSegment(GlyphView.Kind.TASKBAR, "Perataan ikon taskbar", null, listOf("Kiri", "Tengah"), "tb_center", if (tablet) 1 else 0),
                 SSegment(GlyphView.Kind.APPS, "Ukuran ikon", null, listOf("Kecil", "Sedang", "Besar"), "tb_size", 1),
+                SToggle(GlyphView.Kind.TASKBAR, "Dock kaca melayang", "Taskbar berbentuk dock kaca transparan yang melayang, apa pun gaya antarmukanya (menggantikan posisi atas)", "dock_glass", false, after = { Th.bump(this) }),
+                SToggle(GlyphView.Kind.UP, "Sembunyikan taskbar otomatis", "Taskbar turun sendiri dan muncul lagi saat mouse/jari ke tepi bawah (tidak berlaku bila taskbar di atas)", "tb_autohide", false, after = { Th.bump(this) }),
+                SToggle(GlyphView.Kind.APPS, "Pratinjau jendela", "Tahan atau arahkan mouse ke ikon jendela terbuka untuk melihat gambar langsungnya (hanya jendela File Explorer dan Pengaturan)", "tb_preview", true),
                 SToggle(GlyphView.Kind.SEARCH, "Tombol cari", "Tampilkan tombol cari di taskbar", "tb_search", true),
                 SToggle(GlyphView.Kind.TIME, "Tampilkan tanggal", "Tanggal di bawah jam (tablet)", "tb_date", true),
                 SToggle(GlyphView.Kind.UP, "Sembunyikan bilah navigasi Android", "Tombol navigasi sistem disembunyikan agar layar lebih luas; geser dari tepi bawah untuk memunculkannya sementara", "fullscreen", false),

@@ -90,6 +90,9 @@ object Th {
     var style = 0           // 0 = Windows 11, 1 = Windows 12 (kaca), 2 = macOS
     val glass: Boolean get() = style == 1 || style == 2 || style == 4
     val floating: Boolean get() = style == 1 || style == 2
+    var dockGlass = false   // dock kaca melayang, terpisah dari gaya antarmuka
+    val dock: Boolean get() = floating || dockGlass
+    val anyGlass: Boolean get() = glass || dockGlass
     val danger: Int = c(0xFFE5484D)
     val good: Int = c(0xFF3FB950)
 
@@ -104,6 +107,7 @@ object Th {
         val sysDark = (ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
             Configuration.UI_MODE_NIGHT_YES
         style = sp.getInt("ui_style", 0).coerceIn(0, 6)
+        dockGlass = sp.getBoolean("dock_glass", false)
         val isDark = when (style) {
             3, 4, 5 -> true
             6 -> false

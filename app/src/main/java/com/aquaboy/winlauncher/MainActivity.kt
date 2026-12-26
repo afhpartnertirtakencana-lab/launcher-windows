@@ -179,8 +179,8 @@ class MainActivity : Activity() {
     private lateinit var menuBar: FrameLayout
     private var island: IslandView? = null
     private fun mbH(): Int = if (mac) dp(28) else 0
-    private fun tbExtra(): Int = if (Th.floating) dp(8) else 0
-    private fun tbTop(): Boolean = !mac && !Th.floating && (Th.style == 3 || pi("tb_pos", 0) == 1)
+    private fun tbExtra(): Int = if (Th.dock) dp(8) else 0
+    private fun tbTop(): Boolean = !mac && !Th.dock && (Th.style == 3 || pi("tb_pos", 0) == 1)
     private fun tbHeight(): Int = when {
         mac -> dp(if (tablet) 70 else 64)
         Th.style == 3 -> dp(40)
@@ -224,7 +224,7 @@ class MainActivity : Activity() {
     }
 
     private fun refreshGlass() {
-        if (!Th.glass || !::root.isInitialized) return
+        if (!Th.anyGlass || !::root.isInitialized) return
         glassSrc.rebuild(if (::wallpaperView.isInitialized) wallpaperView else null, root.width, root.height)
         if (::startPanel.isInitialized) startPanel.invalidate()
         if (::calPanel.isInitialized) calPanel.invalidate()
@@ -262,6 +262,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Th.load(this)
+        WinPreview.install(application)
         pm = packageManager
         prefs = getSharedPreferences(Th.PREFS, MODE_PRIVATE)
         seenRev = prefs.getInt("rev", 0)
@@ -365,6 +366,7 @@ class MainActivity : Activity() {
         applyImmersive()
         ensureDesktopFilled()
         handler.postDelayed({ ensureDesktopFilled() }, 400)
+        if (autoHide() && tbShown) scheduleHide(1500L)
         handlePrayerIntent(intent)
         Crash.take(this)?.let { showCrashReport(it) }
     }
@@ -637,7 +639,7 @@ class MainActivity : Activity() {
             if (r - l != oldR - oldL || b - t != oldB - oldT) {
                 applyLayout()
                 renderTaskbar()
-                if (Th.glass) root.post { refreshGlass() }
+                if (Th.anyGlass) root.post { refreshGlass() }
             }
         }
 
@@ -901,7 +903,7 @@ class MainActivity : Activity() {
         val tbH = tbHeight()
         taskbar = FrameLayout(this).apply {
             when {
-                Th.glass -> background = glassBg(this, if (Th.floating) (if (mac) 24f else 30f) else 0f)
+                Th.glass || Th.dockGlass -> background = glassBg(this, if (Th.dock) (if (mac) 24f else 30f) else 0f)
                 Th.style == 5 -> background = android.graphics.drawable.GradientDrawable(
                     android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
                     intArrayOf(0xFF3A0B1C.toInt(), 0xFF1C050E.toInt())
@@ -985,7 +987,7 @@ class MainActivity : Activity() {
         }
         taskbar.addView(bar, FrameLayout.LayoutParams(if (mac) WRAP else MATCH, tbH, Gravity.TOP))
 
-        if (!Th.glass) {
+        if (!Th.glass && !Th.dockGlass) {
             val divider = View(this).apply { setBackgroundColor(if (Th.style == 3) Th.accent else Th.p.stroke) }
             taskbar.addView(
                 divider,
@@ -1108,7 +1110,7 @@ class MainActivity : Activity() {
         val top = tbTop()
         val tbTopPx = if (top) tbH else 0
         val upper = insT + mbH() + tbTopPx + dp(6)
-        if (Th.floating) {
+        if (Th.dock) {
             taskbar.setPadding(if (mac) dp(10) else dp(8), 0, if (mac) dp(10) else dp(8), 0)
             val tw = when {
                 mac -> WRAP
@@ -1415,7 +1417,7 @@ class MainActivity : Activity() {
     private fun applyWallpaper() {
         wallpaperView.visibility = if (useSystemWallpaper) View.GONE else View.VISIBLE
         if (!useSystemWallpaper) wallpaperView.reloadPhoto()
-        if (Th.glass && ::root.isInitialized) root.post { refreshGlass() }
+        if (Th.anyGlass && ::root.isInitialized) root.post { refreshGlass() }
     }
 
     private fun openSettingsApp() {
@@ -1491,11 +1493,30 @@ class MainActivity : Activity() {
                 )
             }
             setOnClickListener { launch(app) }
+            val showPrev = Runnable { openPreview(this, app) }
+            setOnHoverListener { _, e ->
+                when (e.actionMasked) {
+                    MotionEvent.ACTION_HOVER_ENTER ->
+                        if (pb("tb_preview", true) && isOpenWindow(app)) handler.postDelayed(showPrev, 450)
+                    MotionEvent.ACTION_HOVER_EXIT -> handler.removeCallbacks(showPrev)
+                }
+                false
+            }
             setOnLongClickListener {
-                showAppMenu(this, app)
+                handler.removeCallbacks(showPrev)
+                if (pb("tb_preview", true) && isOpenWindow(app)) openPreview(this, app) else showAppMenu(this, app)
                 true
             }
         }
+
+    /** Kartu pratinjau jendela di atas ikon taskbar (di bawahnya kalau taskbar di atas). */
+    private fun openPreview(anchor: View, app: AppEntry) {
+        showPreviewCard(
+            anchor, app.label, iconOf(app), app.key, app.pkg == packageName, tbTop(),
+            onOpen = { launch(app) },
+            onMore = { showAppMenu(anchor, app) }
+        )
+    }
 
     // ---------- desktop ----------
     internal fun renderDesktopNow() = renderDesktop()
