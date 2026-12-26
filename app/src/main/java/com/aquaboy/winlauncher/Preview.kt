@@ -173,10 +173,12 @@ internal fun Activity.showPreviewCard(
     )
     card.addView(row, LinearLayout.LayoutParams(cardW - dp(20), ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
 
-    val p = PopupWindow(card, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true)
+    val p = PopupWindow(card, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, false)
     pop = p
     p.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
     p.isOutsideTouchable = true
+    p.inputMethodMode = PopupWindow.INPUT_METHOD_NOT_NEEDED
+    // Tidak fokus: jendela utama tetap berfokus, jadi bilah navigasi Android tidak muncul.
     p.elevation = dpf(12f)
     p.setOnDismissListener { h.removeCallbacksAndMessages(null) }
 
