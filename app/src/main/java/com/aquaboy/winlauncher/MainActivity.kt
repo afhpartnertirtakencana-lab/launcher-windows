@@ -1493,28 +1493,48 @@ class MainActivity : Activity() {
                 )
             }
             setOnClickListener { launch(app) }
-            val showPrev = Runnable { openPreview(this, app) }
+            tag = app.key
             setOnHoverListener { _, e ->
                 when (e.actionMasked) {
-                    MotionEvent.ACTION_HOVER_ENTER ->
-                        if (pb("tb_preview", true) && isOpenWindow(app)) handler.postDelayed(showPrev, 450)
-                    MotionEvent.ACTION_HOVER_EXIT -> handler.removeCallbacks(showPrev)
+                    MotionEvent.ACTION_HOVER_ENTER, MotionEvent.ACTION_HOVER_MOVE ->
+                        if (pb("tb_preview", true) && isOpenWindow(app) && previewFor != app.key) {
+                            previewFor = app.key
+                            handler.removeCallbacks(pendingPreview)
+                            pendingPreview = Runnable { openPreview(app) }
+                            handler.postDelayed(pendingPreview, 400)
+                        }
+                    MotionEvent.ACTION_HOVER_EXIT -> {
+                        handler.removeCallbacks(pendingPreview)
+                        previewFor = null
+                    }
                 }
                 false
             }
             setOnLongClickListener {
-                handler.removeCallbacks(showPrev)
-                if (pb("tb_preview", true) && isOpenWindow(app)) openPreview(this, app) else showAppMenu(this, app)
+                if (pb("tb_preview", true) && isOpenWindow(app)) openPreview(app) else showAppMenu(this, app)
                 true
             }
         }
 
+    private var pendingPreview = Runnable { }
+    private var previewFor: String? = null
+    private var curPreview: android.widget.PopupWindow? = null
+
     /** Kartu pratinjau jendela di atas ikon taskbar (di bawahnya kalau taskbar di atas). */
-    private fun openPreview(anchor: View, app: AppEntry) {
-        showPreviewCard(
-            anchor, app.label, iconOf(app), app.key, app.pkg == packageName, tbTop(),
+    private fun openPreview(app: AppEntry) {
+        // Taskbar sering digambar ulang (badge, jam, dll.), jadi cari ikon yang sekarang, bukan yang lama.
+        var anchor: View? = null
+        for (i in 0 until center.childCount) {
+            val c = center.getChildAt(i)
+            if (c.tag == app.key) anchor = c
+        }
+        val a = anchor ?: return
+        if (!a.isAttachedToWindow || a.width == 0) return
+        curPreview?.let { try { it.dismiss() } catch (t: Throwable) { } }
+        curPreview = showPreviewCard(
+            a, app.label, iconOf(app), app.key, app.pkg == packageName, tbTop(),
             onOpen = { launch(app) },
-            onMore = { showAppMenu(anchor, app) }
+            onMore = { showAppMenu(a, app) }
         )
     }
 

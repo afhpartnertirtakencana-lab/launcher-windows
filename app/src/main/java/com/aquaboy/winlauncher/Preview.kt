@@ -105,7 +105,7 @@ internal fun Activity.showPreviewCard(
     below: Boolean,
     onOpen: () -> Unit,
     onMore: () -> Unit
-) {
+): PopupWindow? {
     val h = Handler(Looper.getMainLooper())
     var pop: PopupWindow? = null
     val cardW = dp(240)
@@ -189,9 +189,11 @@ internal fun Activity.showPreviewCard(
     anchor.getLocationOnScreen(loc)
     val x = (loc[0] + anchor.width / 2 - cardW / 2).coerceIn(dp(6), (dm.widthPixels - cardW - dp(6)).coerceAtLeast(dp(6)))
     val y = if (below) loc[1] + anchor.height + dp(8) else loc[1] - card.measuredHeight - dp(8)
-    try {
+    return try {
         p.showAtLocation(window.decorView, Gravity.NO_GRAVITY, x, y.coerceAtLeast(dp(6)))
         h.postDelayed({ if (p.isShowing) p.dismiss() }, 7000)
+        p
     } catch (t: Throwable) {
+        null
     }
 }
