@@ -674,3 +674,7 @@ Belum ada gambar. Buka jendelanya sekali dulu.	No picture yet. Open the window o
 Android tidak mengizinkan pratinjau jendela aplikasi lain.	Android does not allow previews of other apps' windows.
 Lainnya…	More…
 Buka	Open
+Widget kaca	Glass widgets
+Kartu widget di desktop tembus pandang dengan blur wallpaper	Desktop widget cards are translucent with a blurred wallpaper
+Dynamic Island kaca	Glass Dynamic Island
+Pil Dynamic Island tembus pandang dengan blur dan garis tepi halus	The Dynamic Island pill is translucent with blur and a soft outline
