@@ -38,6 +38,7 @@ internal interface IslandHost {
     fun openPackage(pkg: String)
     fun lockScreen()
     fun openSettings()
+    fun glassBackground(v: View): GlassDrawable? = null
 }
 
 /** Tombol transport media yang digambar sendiri: 0 sebelumnya, 1 putar, 2 jeda, 3 berikutnya. */
@@ -96,6 +97,7 @@ internal class IslandView(ctx: Context, private val host: IslandHost) : FrameLay
     private var curH = 0
     private var anim: ValueAnimator? = null
     private val bg = GradientDrawable().apply { setColor(0xFF000000.toInt()) }
+    private var gd: GlassDrawable? = null
 
     private var nPkg: String? = null
     private var nTitle = ""
@@ -214,7 +216,7 @@ internal class IslandView(ctx: Context, private val host: IslandHost) : FrameLay
 
     private val artBig = ImageView(ctx).apply {
         scaleType = ImageView.ScaleType.CENTER_CROP
-        background = GradientDrawable().apply { setColor(0xFF2A2D33.toInt()); cornerRadius = dp(12).toFloat() }
+        background = GradientDrawable().apply { setColor(0x40FFFFFF); cornerRadius = dp(12).toFloat() }
         outlineProvider = roundOutline(12)
         clipToOutline = true
     }
@@ -311,8 +313,9 @@ internal class IslandView(ctx: Context, private val host: IslandHost) : FrameLay
     private val padV = dp(8)
 
     init {
-        background = bg
-        elevation = dp(8).toFloat()
+        gd = host.glassBackground(this)
+        background = gd ?: bg
+        elevation = if (gd != null) dp(4).toFloat() else dp(8).toFloat()
         curW = dp(96)
         curH = dp(30)
         clipChildren = true
@@ -456,6 +459,7 @@ internal class IslandView(ctx: Context, private val host: IslandHost) : FrameLay
         curW = w
         curH = max(dp(24), h)
         bg.cornerRadius = min(curH / 2f, dp(32).toFloat())
+        gd?.radius = bg.cornerRadius
         val lp = (layoutParams as? LayoutParams) ?: return
         lp.width = curW
         lp.height = curH

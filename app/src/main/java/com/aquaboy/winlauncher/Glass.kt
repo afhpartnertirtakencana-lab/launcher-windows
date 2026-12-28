@@ -106,11 +106,14 @@ internal class GlassSource {
 internal class GlassDrawable(
     private val src: GlassSource,
     private val view: View,
-    private val radius: Float,
+    var radius: Float,
     private val tint: Int,
     private val stroke: Int,
-    private val strokeW: Float
+    private val strokeW: Float,
+    private val anchor: View? = null
 ) : Drawable() {
+    private val loc1 = IntArray(2)
+    private val loc2 = IntArray(2)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { isFilterBitmap = true }
     private val path = Path()
     private val sat = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(1.45f) })
@@ -124,7 +127,14 @@ internal class GlassDrawable(
         c.clipPath(path)
         if (b != null && src.w > 0) {
             c.save()
-            c.translate(-(view.left + view.translationX), -(view.top + view.translationY))
+            if (anchor != null) {
+                // Posisi relatif terhadap root, juga untuk view yang bersarang (widget di desktop).
+                view.getLocationInWindow(loc1)
+                anchor.getLocationInWindow(loc2)
+                c.translate(-(loc1[0] - loc2[0]).toFloat(), -(loc1[1] - loc2[1]).toFloat())
+            } else {
+                c.translate(-(view.left + view.translationX), -(view.top + view.translationY))
+            }
             paint.colorFilter = sat
             c.drawBitmap(b, null, RectF(0f, 0f, src.w.toFloat(), src.h.toFloat()), paint)
             paint.colorFilter = null

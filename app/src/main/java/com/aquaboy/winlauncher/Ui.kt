@@ -92,7 +92,9 @@ object Th {
     val floating: Boolean get() = style == 1 || style == 2
     var dockGlass = false   // dock kaca melayang, terpisah dari gaya antarmuka
     val dock: Boolean get() = floating || dockGlass
-    val anyGlass: Boolean get() = glass || dockGlass
+    var widgetGlass = true  // widget kaca di desktop
+    var islandGlass = true  // Dynamic Island kaca
+    val anyGlass: Boolean get() = glass || dockGlass || widgetGlass || islandGlass
     val danger: Int = c(0xFFE5484D)
     val good: Int = c(0xFF3FB950)
 
@@ -108,6 +110,8 @@ object Th {
             Configuration.UI_MODE_NIGHT_YES
         style = sp.getInt("ui_style", 0).coerceIn(0, 6)
         dockGlass = sp.getBoolean("dock_glass", false)
+        widgetGlass = sp.getBoolean("widget_glass", true)
+        islandGlass = sp.getBoolean("island_glass", true)
         val isDark = when (style) {
             3, 4, 5 -> true
             6 -> false

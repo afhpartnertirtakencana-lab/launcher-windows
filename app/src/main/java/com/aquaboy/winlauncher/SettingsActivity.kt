@@ -384,6 +384,8 @@ class SettingsActivity : Activity() {
                 SSegment(GlyphView.Kind.TASKBAR, "Posisi taskbar", "Win 12 dan macOS selalu di bawah; Tiling selalu di atas",
                     listOf("Bawah", "Atas"), "tb_pos", 0, after = { Th.bump(this) }),
                 SToggle(GlyphView.Kind.BELL, "Dynamic Island", "Pil di atas layar: notifikasi baru, kontrol musik, volume, senter. Perlu Akses notifikasi.", "island", true, { Th.bump(this) }),
+                SToggle(GlyphView.Kind.APPS, "Widget kaca", "Kartu widget di desktop tembus pandang dengan blur wallpaper", "widget_glass", true, { Th.bump(this) }),
+                SToggle(GlyphView.Kind.BELL, "Dynamic Island kaca", "Pil Dynamic Island tembus pandang dengan blur dan garis tepi halus", "island_glass", true, { Th.bump(this) }),
                 SHeader("Ikon"),
                 SLink(GlyphView.Kind.APPS, "Paket ikon",
                     (prefs.getString("icon_pack", "") ?: "").let { p ->

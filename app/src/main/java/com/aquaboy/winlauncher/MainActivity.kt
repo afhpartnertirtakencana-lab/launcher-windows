@@ -220,13 +220,24 @@ class MainActivity : Activity() {
         }
         val stroke = if (aero) 0xAAFFFFFF.toInt() else if (dark) 0x40FFFFFF else 0x99FFFFFF.toInt()
         val rad = if (aero && radiusDp > 0f) 10f else radiusDp
-        return GlassDrawable(glassSrc, v, dpf(rad), tint, if (radiusDp > 0f) stroke else 0, dpf(1f))
+        return GlassDrawable(glassSrc, v, dpf(rad), tint, if (radiusDp > 0f) stroke else 0, dpf(1f), if (::root.isInitialized) root else null)
     }
+
+    /** Latar kaca untuk kartu widget; null bila widget kaca dimatikan. */
+    internal fun widgetGlass(v: View, radiusDp: Float): android.graphics.drawable.Drawable? =
+        if (Th.widgetGlass) glassBg(v, radiusDp) else null
+
+    /** Latar kaca gelap untuk Dynamic Island; null bila dimatikan. */
+    internal fun islandGlass(v: View): GlassDrawable? =
+        if (!Th.islandGlass) null
+        else GlassDrawable(glassSrc, v, dpf(15f), if (useSystemWallpaper) 0xEE000000.toInt() else 0xB3050608.toInt(), 0x55FFFFFF, dpf(1f), if (::root.isInitialized) root else null)
 
     private fun refreshGlass() {
         if (!Th.anyGlass || !::root.isInitialized) return
         glassSrc.rebuild(if (::wallpaperView.isInitialized) wallpaperView else null, root.width, root.height)
         if (::startPanel.isInitialized) startPanel.invalidate()
+        if (::desktop.isInitialized) for (i in 0 until desktop.childCount) desktop.getChildAt(i).invalidate()
+        island?.invalidate()
         if (::calPanel.isInitialized) calPanel.invalidate()
         if (::qsPanel.isInitialized) qsPanel.invalidate()
         if (::taskbar.isInitialized) taskbar.invalidate()
@@ -598,6 +609,7 @@ class MainActivity : Activity() {
                 }
                 override fun lockScreen() { runGesture(1) }
                 override fun openSettings() { openSettingsApp() }
+                override fun glassBackground(v: View): GlassDrawable? = islandGlass(v)
             }).also { root.addView(it, FrameLayout.LayoutParams(dp(96), dp(30), Gravity.TOP or Gravity.CENTER_HORIZONTAL)) }
         }
 

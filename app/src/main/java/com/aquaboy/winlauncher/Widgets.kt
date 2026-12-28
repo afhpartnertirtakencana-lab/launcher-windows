@@ -156,6 +156,11 @@ internal class WidgetLayer(
 
     fun enabled(): Boolean = prefs.getBoolean("widgets_show", true)
 
+    /** Latar kartu widget: kaca (blur wallpaper) atau kartu biasa. */
+    private fun cardBg(v: View): android.graphics.drawable.Drawable =
+        (act as? MainActivity)?.widgetGlass(v, 18f)
+            ?: act.rounded(Th.panel(), act.dpf(18f), Th.p.stroke, act.dp(1))
+
     /** Panggil setelah desktop dibersihkan. */
     fun render() {
         updaters.clear()
@@ -457,7 +462,7 @@ internal class WidgetLayer(
 
     // ---------- isi widget ----------
     private fun card(): LinearLayout = act.ll(true, Gravity.CENTER_VERTICAL).apply {
-        background = act.rounded(Th.panel(), act.dpf(18f), Th.p.stroke, act.dp(1))
+        background = cardBg(this)
         elevation = act.dpf(6f)
         setPadding(act.dp(14), act.dp(10), act.dp(14), act.dp(10))
     }
@@ -512,7 +517,7 @@ internal class WidgetLayer(
 
     private fun ringCard(title: String, size: Int): Triple<LinearLayout, RingView, Pair<TextView, TextView>> {
         val c = act.ll(false, Gravity.CENTER_VERTICAL).apply {
-            background = act.rounded(Th.panel(), act.dpf(18f), Th.p.stroke, act.dp(1))
+            background = cardBg(this)
             elevation = act.dpf(6f)
             setPadding(act.dp(if (size == 0) 10 else 14), act.dp(10), act.dp(if (size == 0) 10 else 14), act.dp(10))
         }
@@ -627,7 +632,7 @@ internal class WidgetLayer(
 
     // ---------- widget tambahan ----------
     private fun rowCard(pad: Int = 8): LinearLayout = act.ll(false, Gravity.CENTER_VERTICAL).apply {
-        background = act.rounded(Th.panel(), act.dpf(18f), Th.p.stroke, act.dp(1))
+        background = cardBg(this)
         elevation = act.dpf(6f)
         setPadding(act.dp(pad), act.dp(pad), act.dp(pad), act.dp(pad))
     }
@@ -696,7 +701,7 @@ internal class WidgetLayer(
 
     private fun buildMonth(size: Int): Pair<View, () -> Unit> {
         val c = act.ll(true).apply {
-            background = act.rounded(Th.panel(), act.dpf(18f), Th.p.stroke, act.dp(1))
+            background = cardBg(this)
             elevation = act.dpf(6f)
             setPadding(act.dp(10), act.dp(8), act.dp(10), act.dp(8))
         }
@@ -748,7 +753,7 @@ internal class WidgetLayer(
 
     private fun buildWorld(it: WItem): Pair<View, () -> Unit> {
         val c = act.ll(true, Gravity.CENTER_VERTICAL).apply {
-            background = act.rounded(Th.panel(), act.dpf(18f), Th.p.stroke, act.dp(1))
+            background = cardBg(this)
             elevation = act.dpf(6f)
             setPadding(act.dp(14), act.dp(8), act.dp(14), act.dp(8))
         }
