@@ -228,7 +228,7 @@ class MainActivity : Activity() {
         if (!Th.widgetGlass) null else {
             val blur = !useSystemWallpaper
             // Selalu kaca gelap (teks terang), juga di mode terang, supaya tulisan tetap terbaca.
-            val tint = if (Th.dark) (if (blur) 0x33101828 else 0x66101828) else (if (blur) 0x66101828 else 0x88101828)
+            val tint = if (Th.dark) (if (blur) 0x33101828 else 0x66101828) else (if (blur) 0x66101828 else 0x88101828.toInt())
             GlassDrawable(glassSrc, v, dpf(radiusDp), tint, 0x4DFFFFFF, dpf(1f), if (::root.isInitialized) root else null, 0x26FFFFFF)
         }
 
