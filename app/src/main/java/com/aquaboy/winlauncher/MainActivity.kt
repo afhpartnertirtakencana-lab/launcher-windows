@@ -227,12 +227,9 @@ class MainActivity : Activity() {
     internal fun widgetGlass(v: View, radiusDp: Float): android.graphics.drawable.Drawable? =
         if (!Th.widgetGlass) null else {
             val blur = !useSystemWallpaper
-            val dark = Th.dark
-            // Sangat tembus pandang: warna wallpaper tetap terlihat, hanya diberi sedikit tint.
-            val tint = if (dark) (if (blur) 0x33101828 else 0x66101828) else (if (blur) 0x38FFFFFF else 0x66FFFFFF)
-            val stroke = if (dark) 0x4DFFFFFF else 0xCCFFFFFF.toInt()
-            GlassDrawable(glassSrc, v, dpf(radiusDp), tint, stroke, dpf(1f), if (::root.isInitialized) root else null,
-                if (dark) 0x26FFFFFF else 0x55FFFFFF)
+            // Selalu kaca gelap (teks terang), juga di mode terang, supaya tulisan tetap terbaca.
+            val tint = if (Th.dark) (if (blur) 0x33101828 else 0x66101828) else (if (blur) 0x66101828 else 0x88101828)
+            GlassDrawable(glassSrc, v, dpf(radiusDp), tint, 0x4DFFFFFF, dpf(1f), if (::root.isInitialized) root else null, 0x26FFFFFF)
         }
 
     /** Latar kaca gelap untuk Dynamic Island; null bila dimatikan. */

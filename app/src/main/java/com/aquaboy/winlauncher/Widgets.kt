@@ -131,12 +131,12 @@ internal class RingView(ctx: Context) : View(ctx) {
         val t = (height - s) / 2f + sw / 2f
         rect.set(l, t, l + s - sw, t + s - sw)
         track.strokeWidth = sw
-        track.color = Th.withAlpha(Th.p.text, 0x26)
+        track.color = Th.withAlpha(Th.wp.text, 0x26)
         arc.strokeWidth = sw
         arc.color = ringColor
         c.drawArc(rect, 0f, 360f, false, track)
         c.drawArc(rect, -90f, 360f * progress.coerceIn(0f, 1f), false, arc)
-        txt.color = Th.p.text
+        txt.color = Th.wp.text
         txt.textSize = s * 0.26f
         c.drawText(label, width / 2f, height / 2f - (txt.ascent() + txt.descent()) / 2f, txt)
     }
@@ -501,17 +501,17 @@ internal class WidgetLayer(
     private fun buildClock(size: Int): Pair<View, () -> Unit> {
         val c = card()
         c.gravity = Gravity.CENTER_VERTICAL
-        c.addView(clock("h:mm", "HH:mm", floatArrayOf(34f, 46f, 62f)[size], Th.p.text, true))
+        c.addView(clock("h:mm", "HH:mm", floatArrayOf(34f, 46f, 62f)[size], Th.wp.text, true))
         c.addView(clock("EEEE, d MMMM", "EEEE, d MMMM", floatArrayOf(12f, 14f, 17f)[size], Th.accent, false))
-        if (size == 2) c.addView(clock("yyyy", "yyyy", 14f, Th.p.dim, false))
+        if (size == 2) c.addView(clock("yyyy", "yyyy", 14f, Th.wp.dim, false))
         return c to {}
     }
 
     private fun buildCalendar(size: Int): Pair<View, () -> Unit> {
         val c = card()
         c.addView(clock("EEEE", "EEEE", floatArrayOf(12f, 14f, 17f)[size], Th.accent, true))
-        c.addView(clock("d", "d", floatArrayOf(36f, 54f, 80f)[size], Th.p.text, true))
-        c.addView(clock("MMMM yyyy", "MMMM yyyy", floatArrayOf(11f, 13f, 16f)[size], Th.p.dim, false))
+        c.addView(clock("d", "d", floatArrayOf(36f, 54f, 80f)[size], Th.wp.text, true))
+        c.addView(clock("MMMM yyyy", "MMMM yyyy", floatArrayOf(11f, 13f, 16f)[size], Th.wp.dim, false))
         return c to {}
     }
 
@@ -526,7 +526,7 @@ internal class WidgetLayer(
         c.addView(ring, LinearLayout.LayoutParams(act.dp(rs), act.dp(rs)).apply { rightMargin = act.dp(if (size == 0) 8 else 12) })
         val col = act.ll(true, Gravity.CENTER_VERTICAL)
         val headSp = floatArrayOf(12f, 14f, 17f)[size]
-        val head = act.tv(title, headSp, Th.p.text, true).apply {
+        val head = act.tv(title, headSp, Th.wp.text, true).apply {
             // Judul selalu satu baris: huruf mengecil otomatis bila ruangnya sempit (mis. "Penyimpanan").
             maxLines = 1
             if (android.os.Build.VERSION.SDK_INT >= 26) {
@@ -535,7 +535,7 @@ internal class WidgetLayer(
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, headSp - 2f)
             }
         }
-        val sub = act.tv("", floatArrayOf(11f, 12f, 14f)[size], Th.p.dim).apply {
+        val sub = act.tv("", floatArrayOf(11f, 12f, 14f)[size], Th.wp.dim).apply {
             maxLines = 3
             ellipsize = TextUtils.TruncateAt.END
         }
@@ -653,14 +653,14 @@ internal class WidgetLayer(
         val c = rowCard()
         fun button(kind: GlyphView.Kind, label: String, onClick: (FrameLayout, GlyphView) -> Unit) {
             val col = act.ll(true, Gravity.CENTER_HORIZONTAL)
-            val ic = act.icon(kind, Th.p.text)
+            val ic = act.icon(kind, Th.wp.text)
             val circle = FrameLayout(act).apply {
                 background = act.rounded(Th.withAlpha(Th.accent, 0x30), act.dpf(24f))
                 addView(ic, FrameLayout.LayoutParams(act.dp(22), act.dp(22), Gravity.CENTER))
                 setOnClickListener { onClick(this, ic) }
             }
             col.addView(circle, LinearLayout.LayoutParams(act.dp(46), act.dp(46)))
-            col.addView(act.tv(label, 10f, Th.p.dim).apply {
+            col.addView(act.tv(label, 10f, Th.wp.dim).apply {
                 maxLines = 1
                 setPadding(0, act.dp(3), 0, 0)
             })
@@ -679,7 +679,7 @@ internal class WidgetLayer(
                     torchOn = !torchOn
                     cm.setTorchMode(id, torchOn)
                     circle.background = act.rounded(if (torchOn) Th.accent else Th.withAlpha(Th.accent, 0x30), act.dpf(24f))
-                    ic.tint = if (torchOn) Th.onAccent else Th.p.text
+                    ic.tint = if (torchOn) Th.onAccent else Th.wp.text
                     ic.invalidate()
                 }
             } catch (e: Throwable) {
@@ -725,7 +725,7 @@ internal class WidgetLayer(
                 grid.removeAllViews()
                 val head = act.ll(false)
                 for (d in listOf("Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg")) {
-                    head.addView(cell(d, Th.p.dim, true, false), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
+                    head.addView(cell(d, Th.wp.dim, true, false), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
                 }
                 grid.addView(head, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
                 val first = java.util.Calendar.getInstance().apply {
@@ -739,8 +739,8 @@ internal class WidgetLayer(
                     if (n > days) break
                     val row = act.ll(false)
                     for (col in 0 until 7) {
-                        val view = if (n in 1..days) cell(n.toString(), if (col == 6) 0xFFE5484D.toInt() else Th.p.text, false, n == today)
-                        else cell("", Th.p.text, false, false)
+                        val view = if (n in 1..days) cell(n.toString(), if (col == 6) 0xFFE5484D.toInt() else Th.wp.text, false, n == today)
+                        else cell("", Th.wp.text, false, false)
                         row.addView(view, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
                         n++
                     }
@@ -772,8 +772,8 @@ internal class WidgetLayer(
         val sp = floatArrayOf(12f, 13f, 15f)[it.size]
         for ((city, tag, zone) in zones.take(rows)) {
             val row = act.ll(false, Gravity.CENTER_VERTICAL)
-            row.addView(act.tv(city, sp, Th.p.text).apply { maxLines = 1 }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-            row.addView(act.tv(tag, sp - 3f, Th.p.dim).apply { setPadding(0, 0, act.dp(8), 0) })
+            row.addView(act.tv(city, sp, Th.wp.text).apply { maxLines = 1 }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            row.addView(act.tv(tag, sp - 3f, Th.wp.dim).apply { setPadding(0, 0, act.dp(8), 0) })
             row.addView(TextClock(act).apply {
                 format12Hour = "HH:mm"
                 format24Hour = "HH:mm"
@@ -791,9 +791,9 @@ internal class WidgetLayer(
         val c = card()
         c.addView(act.tv("Jaringan", floatArrayOf(12f, 13f, 15f)[size], Th.accent, true))
         val sp = floatArrayOf(15f, 18f, 22f)[size]
-        val down = act.tv("", sp, Th.p.text, true).apply { maxLines = 1 }
-        val up = act.tv("", sp - 3f, Th.p.dim).apply { maxLines = 1 }
-        val kind = act.tv("", 11f, Th.p.dim).apply { maxLines = 1 }
+        val down = act.tv("", sp, Th.wp.text, true).apply { maxLines = 1 }
+        val up = act.tv("", sp - 3f, Th.wp.dim).apply { maxLines = 1 }
+        val kind = act.tv("", 11f, Th.wp.dim).apply { maxLines = 1 }
         c.addView(down)
         c.addView(up)
         c.addView(kind)
@@ -846,7 +846,7 @@ internal class WidgetLayer(
     private fun buildSearch(): Pair<View, () -> Unit> {
         val c = rowCard(14)
         c.addView(act.icon(GlyphView.Kind.SEARCH, Th.accent), LinearLayout.LayoutParams(act.dp(22), act.dp(22)))
-        c.addView(act.tv("Ketik di sini untuk mencari", 14f, Th.p.dim).apply {
+        c.addView(act.tv("Ketik di sini untuk mencari", 14f, Th.wp.dim).apply {
             maxLines = 1
             setPadding(act.dp(12), 0, 0, 0)
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
@@ -885,9 +885,9 @@ internal class WidgetLayer(
     private fun buildWeather(size: Int): Pair<View, () -> Unit> {
         val c = card()
         val city = act.tv("", floatArrayOf(11f, 12f, 14f)[size], Th.accent, true).apply { maxLines = 1 }
-        val temp = act.tv("--°", floatArrayOf(30f, 38f, 50f)[size], Th.p.text, true).apply { maxLines = 1 }
-        val cond = act.tv("Memuat…", floatArrayOf(12f, 13f, 15f)[size], Th.p.text).apply { maxLines = 1 }
-        val more = act.tv("", floatArrayOf(10f, 11f, 12f)[size], Th.p.dim).apply {
+        val temp = act.tv("--°", floatArrayOf(30f, 38f, 50f)[size], Th.wp.text, true).apply { maxLines = 1 }
+        val cond = act.tv("Memuat…", floatArrayOf(12f, 13f, 15f)[size], Th.wp.text).apply { maxLines = 1 }
+        val more = act.tv("", floatArrayOf(10f, 11f, 12f)[size], Th.wp.dim).apply {
             maxLines = 3
             ellipsize = TextUtils.TruncateAt.END
         }
@@ -986,17 +986,17 @@ internal class WidgetLayer(
     private fun buildMusic(size: Int): Pair<View, () -> Unit> {
         val c = card()
         val app = act.tv("", 10f, Th.accent, true).apply { maxLines = 1 }
-        val title = act.tv("Tidak ada musik diputar", floatArrayOf(13f, 15f, 17f)[size], Th.p.text, true).apply {
+        val title = act.tv("Tidak ada musik diputar", floatArrayOf(13f, 15f, 17f)[size], Th.wp.text, true).apply {
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
         }
-        val artist = act.tv("", floatArrayOf(11f, 12f, 14f)[size], Th.p.dim).apply {
+        val artist = act.tv("", floatArrayOf(11f, 12f, 14f)[size], Th.wp.dim).apply {
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
         }
         val controls = act.ll(false, Gravity.CENTER)
         var current: android.media.session.MediaController? = null
-        val playBtn = act.tv("\u25B6", 22f, Th.p.text, true)
+        val playBtn = act.tv("\u25B6", 22f, Th.wp.text, true)
         fun ctl(label: TextView, onClick: () -> Unit) {
             label.gravity = Gravity.CENTER
             label.setOnClickListener {
@@ -1005,13 +1005,13 @@ internal class WidgetLayer(
             }
             controls.addView(label, LinearLayout.LayoutParams(0, act.dp(40), 1f))
         }
-        ctl(act.tv("\u25C0\u25C0", 16f, Th.p.text, true)) { current?.transportControls?.skipToPrevious() }
+        ctl(act.tv("\u25C0\u25C0", 16f, Th.wp.text, true)) { current?.transportControls?.skipToPrevious() }
         ctl(playBtn) {
             val st = current?.playbackState?.state
             if (st == android.media.session.PlaybackState.STATE_PLAYING) current?.transportControls?.pause()
             else current?.transportControls?.play()
         }
-        ctl(act.tv("\u25B6\u25B6", 16f, Th.p.text, true)) { current?.transportControls?.skipToNext() }
+        ctl(act.tv("\u25B6\u25B6", 16f, Th.wp.text, true)) { current?.transportControls?.skipToNext() }
         c.addView(app)
         c.addView(title)
         c.addView(artist)
@@ -1078,16 +1078,16 @@ internal class WidgetLayer(
     private fun buildPrayer(size: Int): Pair<View, () -> Unit> {
         val c = card()
         val head = act.tv("\u271D Waktu doa", floatArrayOf(11f, 12f, 14f)[size], Th.accent, true).apply { maxLines = 1 }
-        val name = act.tv("", floatArrayOf(12f, 16f, 19f)[size], Th.p.text, true).apply {
+        val name = act.tv("", floatArrayOf(12f, 16f, 19f)[size], Th.wp.text, true).apply {
             maxLines = if (size == 0) 1 else 2
             ellipsize = TextUtils.TruncateAt.END
         }
-        val time = act.tv("", floatArrayOf(20f, 28f, 36f)[size], Th.p.text, true).apply { maxLines = 1 }
+        val time = act.tv("", floatArrayOf(20f, 28f, 36f)[size], Th.wp.text, true).apply { maxLines = 1 }
         val left = act.tv("", floatArrayOf(10f, 12f, 14f)[size], Th.accent).apply {
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
         }
-        val later = act.tv("", 11f, Th.p.dim).apply {
+        val later = act.tv("", 11f, Th.wp.dim).apply {
             maxLines = 3
             ellipsize = TextUtils.TruncateAt.END
         }
@@ -1145,7 +1145,7 @@ internal class WidgetLayer(
         val c = card()
         c.gravity = Gravity.TOP
         c.addView(act.tv("Catatan", 12f, Th.accent, true))
-        val body = act.tv("", floatArrayOf(13f, 14f, 16f)[it.size], Th.p.text).apply {
+        val body = act.tv("", floatArrayOf(13f, 14f, 16f)[it.size], Th.wp.text).apply {
             maxLines = intArrayOf(2, 4, 8)[it.size]
             ellipsize = TextUtils.TruncateAt.END
             setPadding(0, act.dp(4), 0, 0)
@@ -1188,7 +1188,7 @@ internal class WidgetLayer(
         val max = intArrayOf(3, 5, 8)[it.size]
         val rows = ArrayList<TextView>()
         for (i in 0 until max) {
-            val r = act.tv("", floatArrayOf(12f, 13f, 15f)[it.size], Th.p.text).apply {
+            val r = act.tv("", floatArrayOf(12f, 13f, 15f)[it.size], Th.wp.text).apply {
                 maxLines = 1
                 ellipsize = TextUtils.TruncateAt.END
                 setPadding(0, act.dp(3), 0, 0)
@@ -1316,8 +1316,8 @@ internal class WidgetLayer(
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
         }
-        val big = act.tv("", floatArrayOf(30f, 40f, 54f)[it.size], Th.p.text, true).apply { maxLines = 1 }
-        val sub = act.tv("", floatArrayOf(11f, 12f, 14f)[it.size], Th.p.dim).apply {
+        val big = act.tv("", floatArrayOf(30f, 40f, 54f)[it.size], Th.wp.text, true).apply { maxLines = 1 }
+        val sub = act.tv("", floatArrayOf(11f, 12f, 14f)[it.size], Th.wp.dim).apply {
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
         }
@@ -1378,11 +1378,11 @@ internal class WidgetLayer(
     private fun buildLiturgy(size: Int): Pair<View, () -> Unit> {
         val c = card()
         val head = act.tv("\u271D Kalender liturgi", floatArrayOf(10f, 11f, 13f)[size], Th.accent, true).apply { maxLines = 1 }
-        val title = act.tv("", floatArrayOf(13f, 15f, 18f)[size], Th.p.text, true).apply {
+        val title = act.tv("", floatArrayOf(13f, 15f, 18f)[size], Th.wp.text, true).apply {
             maxLines = if (size == 0) 2 else 3
             ellipsize = TextUtils.TruncateAt.END
         }
-        val sub = act.tv("", floatArrayOf(10f, 11f, 13f)[size], Th.p.dim).apply {
+        val sub = act.tv("", floatArrayOf(10f, 11f, 13f)[size], Th.wp.dim).apply {
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
         }
@@ -1448,7 +1448,7 @@ internal class WidgetLayer(
         val n = intArrayOf(3, 5, 8)[size]
         val rows = ArrayList<TextView>()
         for (i in 0 until n) {
-            val r = act.tv("", floatArrayOf(11f, 12f, 14f)[size], Th.p.text).apply {
+            val r = act.tv("", floatArrayOf(11f, 12f, 14f)[size], Th.wp.text).apply {
                 maxLines = 1
                 ellipsize = TextUtils.TruncateAt.END
                 setPadding(0, act.dp(3), 0, 0)

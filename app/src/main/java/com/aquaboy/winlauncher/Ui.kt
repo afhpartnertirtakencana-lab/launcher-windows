@@ -99,6 +99,8 @@ object Th {
     val good: Int = c(0xFF3FB950)
 
     val dark: Boolean get() = p.dark
+    /** Palet untuk isi widget: widget kaca di mode terang tetap memakai teks terang seperti mode gelap. */
+    val wp: Pal get() = if (widgetGlass && !p.dark) DARK else p
 
     fun load(ctx: Context) {
         val sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
