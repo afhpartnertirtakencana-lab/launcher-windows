@@ -15,7 +15,8 @@ import kotlin.math.sin
 
 /**
  * Wallpaper bawaan, digambar lewat kode (tajam di resolusi berapa pun, termasuk 4K).
- * Gaya (pref "wp_style"): 0 mengikuti aksen, 1 biru, 2 hitam, 3 warna-warni, 4 senja.
+ * Gaya (pref "wp_style"): 0 mengikuti aksen, 1 biru, 2 hitam, 3 warna-warni, 4 senja,
+ * 5 aurora, 6 mesh, 7 pegunungan, 8 ombak, 9 cahaya, 10 pastel.
  */
 class WallpaperView(ctx: Context) : View(ctx) {
 
@@ -23,6 +24,23 @@ class WallpaperView(ctx: Context) : View(ctx) {
     private var bg: Shader? = null
     private var photo: android.graphics.Bitmap? = null
     private var style = 0
+    private var forced: Int? = null
+    private val TAU = 6.2831855f
+
+    companion object {
+        /** Nama gaya wallpaper bawaan (urutan = nilai pref wp_style). */
+        val NAMES = listOf("Aksen", "Biru", "Hitam", "Warna", "Senja", "Aurora", "Mesh", "Pegunungan", "Ombak", "Cahaya", "Pastel")
+
+        /** Gambar kecil untuk pratinjau pilihan wallpaper. */
+        fun preview(ctx: Context, styleN: Int, w: Int, h: Int): android.graphics.Bitmap {
+            val v = WallpaperView(ctx)
+            v.forced = styleN
+            v.layout(0, 0, w, h)
+            val b = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
+            v.draw(Canvas(b))
+            return b
+        }
+    }
 
     /** Gambar wallpaper pilihan pengguna: satu untuk potret, satu untuk landscape (saling cadangan). */
     fun reloadPhoto() {
@@ -53,6 +71,12 @@ class WallpaperView(ctx: Context) : View(ctx) {
             2 -> intArrayOf(0xFF000000.toInt(), 0xFF05060A.toInt(), 0xFF0E111A.toInt(), 0xFF1C2230.toInt())
             3 -> intArrayOf(0xFF140A33.toInt(), 0xFF4B1A96.toInt(), 0xFFD63A86.toInt(), 0xFFFFA340.toInt())
             4 -> intArrayOf(0xFF14143F.toInt(), 0xFF5E2A8C.toInt(), 0xFFEE5F8A.toInt(), 0xFFFFB56B.toInt())
+            5 -> intArrayOf(0xFF040818.toInt(), 0xFF0A1838.toInt(), 0xFF071026.toInt(), 0xFF02040C.toInt())
+            6 -> intArrayOf(0xFF120A2E.toInt(), 0xFF1B0F45.toInt(), 0xFF2A1259.toInt(), 0xFF140A33.toInt())
+            7 -> intArrayOf(0xFF2B2A6B.toInt(), 0xFF7A5AA6.toInt(), 0xFFF2A6A0.toInt(), 0xFFFFD9B0.toInt())
+            8 -> intArrayOf(0xFF021B2E.toInt(), 0xFF043D5C.toInt(), 0xFF0A7A96.toInt(), 0xFF2BC3C9.toInt())
+            9 -> intArrayOf(0xFF000000.toInt(), 0xFF03050C.toInt(), 0xFF060B1A.toInt(), 0xFF0A1226.toInt())
+            10 -> intArrayOf(0xFF7C8CF0.toInt(), 0xFF9B8CF2.toInt(), 0xFFE58FC6.toInt(), 0xFFFFB48A.toInt())
             else -> if (Th.style == 3) {
                 intArrayOf(0xFF050505.toInt(), 0xFF0C0C0C.toInt(), 0xFF161616.toInt(), 0xFF2A2210.toInt())
             } else if (Th.style == 4) {
@@ -83,14 +107,14 @@ class WallpaperView(ctx: Context) : View(ctx) {
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-        style = try {
+        style = forced ?: try {
             context.getSharedPreferences(Th.PREFS, Context.MODE_PRIVATE).getInt("wp_style", 0)
         } catch (e: Throwable) {
             0
         }
-        reloadPhoto()
+        if (forced == null) reloadPhoto()
         val colors = bgColors()
-        bg = if (style == 4) {
+        bg = if (style == 4 || style >= 5) {
             LinearGradient(0f, 0f, 0f, h.toFloat(), colors, floatArrayOf(0f, 0.40f, 0.72f, 1f), Shader.TileMode.CLAMP)
         } else {
             LinearGradient(0f, 0f, w * 0.6f, h.toFloat(), colors, floatArrayOf(0f, 0.38f, 0.72f, 1f), Shader.TileMode.CLAMP)
@@ -114,15 +138,236 @@ class WallpaperView(ctx: Context) : View(ctx) {
         p.style = Paint.Style.FILL
         p.shader = bg
         c.drawRect(0f, 0f, w, h, p)
-        if (style == 4) drawSunset(c, w, h)
-        else if (style == 0) when (Th.style) {
-            2 -> drawWave(c, w, h)
-            3 -> {}
-            5 -> drawGloss(c, w, h)
-            6 -> drawPoly(c, w, h)
+        when (style) {
+            4 -> drawSunset(c, w, h)
+            5 -> drawAurora(c, w, h)
+            6 -> drawMesh(c, w, h, false)
+            7 -> drawMountains(c, w, h)
+            8 -> drawSea(c, w, h)
+            9 -> drawOrb(c, w, h)
+            10 -> drawMesh(c, w, h, true)
+            0 -> when (Th.style) {
+                2 -> drawWave(c, w, h)
+                3 -> {}
+                5 -> drawGloss(c, w, h)
+                6 -> drawPoly(c, w, h)
+                else -> drawAccentMesh(c, w, h)
+            }
             else -> drawBloom(c, w, h)
         }
-        else drawBloom(c, w, h)
+        p.shader = null
+    }
+
+
+    // ---------- wallpaper modern ----------
+
+    private fun rnd(i: Int): Float {
+        val x = Math.sin(i * 12.9898) * 43758.5453
+        return (x - Math.floor(x)).toFloat()
+    }
+
+    private fun blob(c: Canvas, cx: Float, cy: Float, r: Float, col: Int, a: Int) {
+        p.shader = RadialGradient(cx, cy, r, intArrayOf(Th.withAlpha(col, a), Th.withAlpha(col, 0)), null, Shader.TileMode.CLAMP)
+        c.drawCircle(cx, cy, r, p)
+        p.shader = null
+    }
+
+    private fun shiftHue(col: Int, deg: Float): Int {
+        val hsv = FloatArray(3)
+        android.graphics.Color.colorToHSV(col, hsv)
+        hsv[0] = (hsv[0] + deg + 360f) % 360f
+        return android.graphics.Color.HSVToColor(0xFF, hsv)
+    }
+
+    private fun sheen(c: Canvas, w: Float, h: Float, a: Int) {
+        p.shader = LinearGradient(
+            0f, 0f, w, h,
+            intArrayOf(Th.withAlpha(0xFFFFFFFF.toInt(), a), 0x00FFFFFF, Th.withAlpha(0xFFFFFFFF.toInt(), a / 2)),
+            floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP
+        )
+        c.drawRect(0f, 0f, w, h, p)
+        p.shader = null
+    }
+
+    /** Wallpaper bawaan baru: bola warna lembut dari warna aksen, tanpa bentuk kaku. */
+    private fun drawAccentMesh(c: Canvas, w: Float, h: Float) {
+        val a = Th.accent
+        val m = maxOf(w, h)
+        val dk = Th.dark
+        val white = 0xFFFFFFFF.toInt()
+        blob(c, w * 0.12f, h * 0.12f, m * 0.80f, shiftHue(a, 38f), if (dk) 0x99 else 0x80)
+        blob(c, w * 0.96f, h * 0.34f, m * 0.70f, shiftHue(a, -42f), if (dk) 0x88 else 0x70)
+        blob(c, w * 0.55f, h * 1.02f, m * 0.90f, Th.blend(a, white, 0.5f), if (dk) 0x70 else 0x90)
+        blob(c, w * 0.18f, h * 0.72f, m * 0.50f, a, 0x66)
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = resources.displayMetrics.density * 1.5f
+        p.color = 0x14FFFFFF
+        c.drawCircle(w * 0.86f, h * 0.20f, m * 0.50f, p)
+        c.drawCircle(w * 0.86f, h * 0.20f, m * 0.78f, p)
+        p.style = Paint.Style.FILL
+        sheen(c, w, h, 0x1C)
+    }
+
+    /** Mesh gradient: bola warna besar yang saling tembus. [pastel] = versi cerah. */
+    private fun drawMesh(c: Canvas, w: Float, h: Float, pastel: Boolean) {
+        val m = maxOf(w, h)
+        if (!pastel) {
+            blob(c, w * 0.15f, h * 0.15f, m * 0.75f, 0xFFFF4FA0.toInt(), 0xA0)
+            blob(c, w * 0.95f, h * 0.30f, m * 0.70f, 0xFF3A7BFF.toInt(), 0xA0)
+            blob(c, w * 0.30f, h * 0.85f, m * 0.80f, 0xFF8B5CFF.toInt(), 0xB0)
+            blob(c, w * 0.90f, h * 0.95f, m * 0.60f, 0xFFFF9A4D.toInt(), 0x90)
+            blob(c, w * 0.50f, h * 0.50f, m * 0.40f, 0xFF2BD9FF.toInt(), 0x40)
+        } else {
+            blob(c, w * 0.10f, h * 0.10f, m * 0.80f, 0xFFFFA6C9.toInt(), 0xC0)
+            blob(c, w * 0.95f, h * 0.25f, m * 0.75f, 0xFF7FD6FF.toInt(), 0xB0)
+            blob(c, w * 0.25f, h * 0.90f, m * 0.80f, 0xFF9DF0D2.toInt(), 0xB0)
+            blob(c, w * 0.92f, h * 0.92f, m * 0.65f, 0xFFFFC38A.toInt(), 0xB0)
+            blob(c, w * 0.55f, h * 0.48f, m * 0.40f, 0xFFD8C4FF.toInt(), 0x70)
+        }
+        sheen(c, w, h, 0x22)
+    }
+
+    /** Aurora: pita cahaya hijau-biru-ungu di langit berbintang, bukit gelap di bawah. */
+    private fun drawAurora(c: Canvas, w: Float, h: Float) {
+        val d = resources.displayMetrics.density
+        for (i in 0 until 90) {
+            val x = rnd(i * 2 + 1) * w
+            val y = rnd(i * 2 + 2) * h * 0.62f
+            p.color = Th.withAlpha(0xFFFFFFFF.toInt(), 40 + (rnd(i + 500) * 150f).toInt())
+            c.drawCircle(x, y, (0.6f + rnd(i + 300) * 1.4f) * d, p)
+        }
+        val cols = intArrayOf(0xFF2BFFB0.toInt(), 0xFF38C8FF.toInt(), 0xFF9B6BFF.toInt())
+        val passAlpha = intArrayOf(0x88, 0x3A, 0x1C)
+        for (k in 0..2) {
+            val baseY = h * (0.24f + 0.12f * k)
+            val amp = h * (0.06f + 0.012f * k)
+            val thick = h * (0.22f - 0.03f * k)
+            for (g in 0..2) {
+                val t = thick * (1f + g * 0.55f)
+                val steps = 40
+                val path = Path()
+                for (st in 0..steps) {
+                    val tt = st.toFloat() / steps
+                    val y = baseY + amp * sin(tt * TAU * 1.3f + k * 1.9f) + amp * 0.5f * sin(tt * TAU * 2.7f + k)
+                    if (st == 0) path.moveTo(w * tt, y) else path.lineTo(w * tt, y)
+                }
+                for (st in steps downTo 0) {
+                    val tt = st.toFloat() / steps
+                    val y = baseY + amp * sin(tt * TAU * 1.3f + k * 1.9f) + amp * 0.5f * sin(tt * TAU * 2.7f + k)
+                    path.lineTo(w * tt, y + t * (0.8f + 0.3f * sin(tt * TAU * 1.1f + k * 2f)))
+                }
+                path.close()
+                p.shader = LinearGradient(
+                    0f, baseY - amp, 0f, baseY + amp + t,
+                    intArrayOf(Th.withAlpha(cols[k], 0), Th.withAlpha(cols[k], passAlpha[g]), Th.withAlpha(cols[k], 0)),
+                    floatArrayOf(0f, 0.35f, 1f), Shader.TileMode.CLAMP
+                )
+                c.drawPath(path, p)
+            }
+        }
+        p.shader = null
+        drawRidge(c, w, h, h * 0.90f, h * 0.07f, 1.3f, 0xFF081226.toInt(), 0xFF02040A.toInt())
+        drawRidge(c, w, h, h * 0.96f, h * 0.05f, 4.1f, 0xFF04070F.toInt(), 0xFF010206.toInt())
+    }
+
+    private fun ridgeY(t: Float, base: Float, amp: Float, seed: Float): Float =
+        base - amp * (0.55f * Math.abs(sin(t * TAU * 1.4f + seed)) +
+            0.30f * Math.abs(sin(t * TAU * 3.1f + seed * 2f)) +
+            0.15f * sin(t * TAU * 7f + seed))
+
+    private fun drawRidge(c: Canvas, w: Float, h: Float, base: Float, amp: Float, seed: Float, top: Int, bottom: Int) {
+        val path = Path()
+        path.moveTo(0f, h)
+        val steps = 64
+        for (st in 0..steps) {
+            val t = st.toFloat() / steps
+            path.lineTo(w * t, ridgeY(t, base, amp, seed))
+        }
+        path.lineTo(w, h)
+        path.close()
+        p.shader = LinearGradient(0f, base - amp, 0f, base + h * 0.2f, top, bottom, Shader.TileMode.CLAMP)
+        c.drawPath(path, p)
+        p.shader = null
+    }
+
+    /** Pegunungan berlapis dengan kabut saat fajar. */
+    private fun drawMountains(c: Canvas, w: Float, h: Float) {
+        val fog = 0xFFFFD9C0.toInt()
+        blob(c, w * 0.70f, h * 0.40f, maxOf(w, h) * 0.55f, 0xFFFFE6B8.toInt(), 0xB0)
+        p.color = 0xFFFFF3D6.toInt()
+        c.drawCircle(w * 0.70f, h * 0.40f, minOf(w, h) * 0.07f, p)
+        val tops = intArrayOf(0xFFB58FC0.toInt(), 0xFF8F73B5.toInt(), 0xFF5E5496.toInt(), 0xFF3A3578.toInt(), 0xFF1D1B4A.toInt())
+        for (k in tops.indices) {
+            val fogAmt = 0.65f - k * 0.13f
+            drawRidge(
+                c, w, h, h * (0.50f + 0.095f * k), h * (0.14f - 0.012f * k), 1.1f + k * 2.3f,
+                tops[k], Th.blend(tops[k], fog, fogAmt.coerceAtLeast(0.05f))
+            )
+        }
+    }
+
+    /** Ombak: lapisan gelombang halus biru-toska dengan garis kilau. */
+    private fun drawSea(c: Canvas, w: Float, h: Float) {
+        val d = resources.displayMetrics.density
+        blob(c, w * 0.5f, h * 0.18f, maxOf(w, h) * 0.6f, 0xFF7FF0E6.toInt(), 0x50)
+        for (i in 0 until 6) {
+            val base = h * (0.30f + 0.12f * i)
+            val amp = h * (0.045f + 0.008f * i)
+            val steps = 56
+            val edge = Path()
+            for (st in 0..steps) {
+                val t = st.toFloat() / steps
+                val y = base + amp * sin(t * TAU * (0.9f + i * 0.12f) + i * 1.1f) +
+                    amp * 0.45f * sin(t * TAU * 2.1f + i * 0.6f)
+                if (st == 0) edge.moveTo(w * t, y) else edge.lineTo(w * t, y)
+            }
+            val fill = Path(edge)
+            fill.lineTo(w, h)
+            fill.lineTo(0f, h)
+            fill.close()
+            val k = i / 5f
+            val top = Th.blend(0xFF7FF0E6.toInt(), 0xFF0A4F8F.toInt(), k)
+            val bot = Th.blend(0xFF0AA6C0.toInt(), 0xFF031A33.toInt(), k)
+            p.shader = LinearGradient(0f, base - amp, 0f, h, Th.withAlpha(top, 0xB8), Th.withAlpha(bot, 0xE0), Shader.TileMode.CLAMP)
+            c.drawPath(fill, p)
+            p.shader = null
+            p.style = Paint.Style.STROKE
+            p.strokeWidth = d * 1.5f
+            p.color = Th.withAlpha(0xFFFFFFFF.toInt(), 0x44 - i * 6)
+            c.drawPath(edge, p)
+            p.style = Paint.Style.FILL
+        }
+    }
+
+    /** Cahaya: bola bercahaya dengan cincin tipis di latar gelap, mengikuti warna aksen. */
+    private fun drawOrb(c: Canvas, w: Float, h: Float) {
+        val d = resources.displayMetrics.density
+        val a = Th.accent
+        val white = 0xFFFFFFFF.toInt()
+        val cx = w * 0.5f
+        val cy = h * 0.42f
+        val r = minOf(w, h) * 0.42f
+        blob(c, cx, cy, r * 2.3f, a, 0x66)
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = d
+        for ((i, k) in floatArrayOf(1.15f, 1.55f, 2.0f).withIndex()) {
+            p.color = Th.withAlpha(white, 0x22 - i * 6)
+            c.drawCircle(cx, cy, r * k, p)
+        }
+        p.style = Paint.Style.FILL
+        p.shader = RadialGradient(
+            cx - r * 0.25f, cy - r * 0.25f, r * 1.1f,
+            intArrayOf(white, Th.blend(a, white, 0.55f), a, Th.blend(a, 0xFF1A0640.toInt(), 0.7f)),
+            floatArrayOf(0f, 0.25f, 0.65f, 1f), Shader.TileMode.CLAMP
+        )
+        c.drawCircle(cx, cy, r, p)
+        p.shader = null
+        for (i in 0 until 70) {
+            p.color = Th.withAlpha(white, 30 + (rnd(i + 900) * 120f).toInt())
+            c.drawCircle(rnd(i * 2 + 700) * w, rnd(i * 2 + 701) * h, (0.5f + rnd(i + 1200) * 1.3f) * d, p)
+        }
+        p.shader = LinearGradient(0f, h * 0.8f, 0f, h, 0x00000000, Th.withAlpha(a, 0x55), Shader.TileMode.CLAMP)
+        c.drawRect(0f, h * 0.8f, w, h, p)
         p.shader = null
     }
 
