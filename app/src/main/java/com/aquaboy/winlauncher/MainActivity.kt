@@ -225,12 +225,20 @@ class MainActivity : Activity() {
 
     /** Latar kaca untuk kartu widget; null bila widget kaca dimatikan. */
     internal fun widgetGlass(v: View, radiusDp: Float): android.graphics.drawable.Drawable? =
-        if (Th.widgetGlass) glassBg(v, radiusDp) else null
+        if (!Th.widgetGlass) null else {
+            val blur = !useSystemWallpaper
+            val dark = Th.dark
+            // Sangat tembus pandang: warna wallpaper tetap terlihat, hanya diberi sedikit tint.
+            val tint = if (dark) (if (blur) 0x33101828 else 0x66101828) else (if (blur) 0x38FFFFFF else 0x66FFFFFF)
+            val stroke = if (dark) 0x4DFFFFFF else 0xCCFFFFFF.toInt()
+            GlassDrawable(glassSrc, v, dpf(radiusDp), tint, stroke, dpf(1f), if (::root.isInitialized) root else null,
+                if (dark) 0x26FFFFFF else 0x55FFFFFF)
+        }
 
     /** Latar kaca gelap untuk Dynamic Island; null bila dimatikan. */
     internal fun islandGlass(v: View): GlassDrawable? =
         if (!Th.islandGlass) null
-        else GlassDrawable(glassSrc, v, dpf(15f), if (useSystemWallpaper) 0xEE000000.toInt() else 0xB3050608.toInt(), 0x55FFFFFF, dpf(1f), if (::root.isInitialized) root else null)
+        else GlassDrawable(glassSrc, v, dpf(15f), if (useSystemWallpaper) 0xCC000000.toInt() else 0x8C050608.toInt(), 0x66FFFFFF, dpf(1f), if (::root.isInitialized) root else null, 0x22FFFFFF)
 
     private fun refreshGlass() {
         if (!Th.anyGlass || !::root.isInitialized) return

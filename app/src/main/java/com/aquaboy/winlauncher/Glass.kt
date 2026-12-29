@@ -110,8 +110,11 @@ internal class GlassDrawable(
     private val tint: Int,
     private val stroke: Int,
     private val strokeW: Float,
-    private val anchor: View? = null
+    private val anchor: View? = null,
+    private val gloss: Int = 0
 ) : Drawable() {
+    private var glossShader: android.graphics.LinearGradient? = null
+    private var glossH = -1f
     private val loc1 = IntArray(2)
     private val loc2 = IntArray(2)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { isFilterBitmap = true }
@@ -143,6 +146,18 @@ internal class GlassDrawable(
         paint.style = Paint.Style.FILL
         paint.color = tint
         c.drawPath(path, paint)
+        if (gloss != 0) {
+            // kilau lembut di sisi atas, seperti permukaan kaca
+            if (glossShader == null || glossH != r.height()) {
+                glossH = r.height()
+                glossShader = android.graphics.LinearGradient(
+                    0f, r.top, 0f, r.top + r.height() * 0.65f, gloss, 0x00FFFFFF, android.graphics.Shader.TileMode.CLAMP
+                )
+            }
+            paint.shader = glossShader
+            c.drawPath(path, paint)
+            paint.shader = null
+        }
         c.restore()
         if (strokeW > 0f && stroke != 0) {
             paint.style = Paint.Style.STROKE
