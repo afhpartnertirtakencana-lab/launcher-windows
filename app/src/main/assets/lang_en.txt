@@ -678,3 +678,13 @@ Widget kaca	Glass widgets
 Kartu widget di desktop tembus pandang dengan blur wallpaper	Desktop widget cards are translucent with a blurred wallpaper
 Dynamic Island kaca	Glass Dynamic Island
 Pil Dynamic Island tembus pandang dengan blur dan garis tepi halus	The Dynamic Island pill is translucent with blur and a soft outline
+Wallpaper bawaan	Built-in wallpaper
+Pegunungan	Mountains
+Ombak	Waves
+Cahaya	Glow
+Senja	Sunset
+Hitam	Black
+Warna	Colorful
+Aksen	Accent
+Biru	Blue
+ · digambar tajam sampai 4K	 · drawn sharp up to 4K
