@@ -11,8 +11,8 @@ android {
         applicationId = "com.aquaboy.winlauncher"
         minSdk = 24
         targetSdk = 35
-        versionCode = 50
-        versionName = "2.21.0"
+        versionCode = 51
+        versionName = "2.22.0"
         // Alamat repositori ("pemilik/nama") untuk pemeriksa pembaruan; diisi otomatis oleh GitHub Actions.
         buildConfigField("String", "UPDATE_REPO", "\"${System.getenv("GITHUB_REPOSITORY") ?: ""}\"")
     }
